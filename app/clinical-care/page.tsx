@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/ui/PageHero";
+import { Container, Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/animations/Reveal";
+import { ImageReveal } from "@/components/animations/ImageReveal";
+import { ClinicalIcon } from "@/components/clinical-care/ClinicalIcon";
+import { ConcernsExplorer } from "@/components/home/ConcernsExplorer";
+import { Button } from "@/components/ui/Button";
+import { clinicalServices, assessmentFactors } from "@/data/clinicalCare";
+
+export const metadata: Metadata = {
+  title: "Clinical Care",
+  description:
+    "Clinical care at Ojas: doctor consultation, personalised diet program, lifestyle recommendations, immunity boost program, detox program and weight loss management — built on individual assessment.",
+  alternates: { canonical: "/clinical-care" },
+};
+
+export default function ClinicalCarePage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Clinical care"
+        title="Healthcare that looks beyond symptoms"
+        // text="Care at Ojas begins with understanding the person as a whole — then recommending what is appropriate, and guiding you towards a healthier way of living."
+      >
+        <Button href="/contact" variant="gold">Book a Consultation</Button>
+      </PageHero>
+
+      {/* Individual assessment */}
+      <Section aria-labelledby="assessment-title">
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div>
+            <SectionHeading
+              eyebrow="Individual assessment"
+              title="Every individual is different"
+              id="assessment-title"
+              text="Our approach begins with understanding the person as a whole. A consultation looks at five things before anything is recommended."
+            />
+            <ImageReveal
+              src="/images/clinical-apothecary.jpg"
+              alt="Brass mortar and pestle with medicinal leaves, herbs and oils"
+              className="mt-10 hidden aspect-[4/3] w-full lg:block"
+            />
+          </div>
+          <Reveal as="ol" stagger={0.1} className="space-y-3">
+            {assessmentFactors.map((f, i) => (
+              <li key={f.title} className="glass-light flex items-center gap-6 rounded-2xl p-6">
+                <span className="font-display text-4xl italic text-gold">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[1.7rem] leading-tight text-forest">{f.title}</h3>
+                  <p className="mt-1 text-earth/75">{f.text}</p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </Container>
+      </Section>
+
+      {/* Services */}
+      <Section tone="forest" aria-labelledby="services-title" className="overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-1/3 size-[30rem] rounded-full bg-botanical/25 blur-3xl" />
+        <Container className="relative">
+          <SectionHeading eyebrow="Clinical care services" title="Six ways we support your health" id="services-title" tone="dark" />
+          <ul className="mt-14 space-y-5">
+            {clinicalServices.map((s, i) => (
+              <li key={s.slug} id={s.slug} className="scroll-mt-28">
+                <Reveal className="glass-dark grid gap-6 rounded-3xl p-7 sm:p-10 lg:grid-cols-[auto_1fr_1fr] lg:items-center lg:gap-12">
+                  <div className="flex items-center gap-5 lg:block">
+                    <span className="grid size-16 place-items-center rounded-2xl bg-gold text-forest-deep">
+                      <ClinicalIcon name={s.icon} className="size-8" />
+                    </span>
+                    <span className="font-display text-5xl italic text-ivory/30 lg:mt-4 lg:block">0{i + 1}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-display text-3xl text-ivory sm:text-4xl">{s.title}</h3>
+                    <p className="mt-3 leading-relaxed text-ivory/75">{s.summary}</p>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {s.covers.map((c) => (
+                      <li key={c} className="flex items-start gap-3 text-ivory/85">
+                        <span aria-hidden className="mt-2.5 block h-px w-5 shrink-0 bg-gold" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 text-center">
+            <Button href="/contact" variant="gold">Start with a consultation</Button>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Health concerns */}
+      <Section id="health-concerns" aria-labelledby="concerns-title">
+        <Container>
+          <SectionHeading
+            eyebrow="Health concerns"
+            title="Concerns we care for"
+            id="concerns-title"
+            text="Select a concern to see how care begins. Every plan is individual."
+          />
+          <div className="mt-12">
+            <ConcernsExplorer />
+          </div>
+        </Container>
+      </Section>
+
+    </>
+  );
+}
