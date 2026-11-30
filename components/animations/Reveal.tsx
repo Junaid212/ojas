@@ -37,6 +37,7 @@ export function Reveal({
         delay,
         ease: "power3.out",
         stagger: stagger > 0 ? stagger : 0,
+        clearProps: "transform,opacity",
         scrollTrigger: { trigger: el, start: "top 86%", once: true },
       });
     }, el);

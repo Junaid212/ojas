@@ -53,7 +53,7 @@ export function WhatIsOjas() {
           <Reveal delay={0.1} className="mt-10 border-l-2 border-gold pl-6">
             <p className="eyebrow text-botanical">Our belief</p>
             <p className="font-display mt-3 text-2xl leading-snug text-forest sm:text-[1.7rem]">{whatIsOjas.belief}</p>
-            <p className="mt-4 text-sm text-earth/70">{brandMessage}</p>
+            {/* <p className="mt-4 text-sm text-earth/70">{brandMessage}</p> */}
           </Reveal>
         </div>
       </Container>

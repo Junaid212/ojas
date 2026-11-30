@@ -17,7 +17,7 @@ export function ClinicalPreview() {
             eyebrow="Clinical care"
             title="Care that starts with understanding you"
             id="clinical-preview-title"
-            text="Consultation, diet and lifestyle guidance and structured programmes — shaped around your health history, body constitution and lifestyle."
+            // text="Consultation, diet and lifestyle guidance and structured programmes — shaped around your health history, body constitution and lifestyle."
           />
           <ImageReveal
             src="/images/clinical-apothecary.jpg"

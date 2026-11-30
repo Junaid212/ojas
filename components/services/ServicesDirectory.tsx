@@ -75,7 +75,7 @@ export function ServicesDirectory() {
                               exit={{ opacity: 0 }}
                               transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
                             >
-                              <TherapyCard therapy={t} index={therapies.indexOf(t)} />
+                              <TherapyCard therapy={t} index={therapies.indexOf(t)} minimal />
                             </motion.li>
                           ))}
                         </AnimatePresence>

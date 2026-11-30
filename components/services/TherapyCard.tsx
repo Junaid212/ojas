@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * Therapy "file" card — presented as part of an Ayurvedic healthcare offering
  * (procedure, listed benefits, duration, fee), not as a spa menu.
  */
-export function TherapyCard({ therapy, index = 0, compact = false }: { therapy: Therapy; index?: number; compact?: boolean }) {
+export function TherapyCard({ therapy, index = 0, compact = false, minimal = false }: { therapy: Therapy; index?: number; compact?: boolean; minimal?: boolean }) {
   const cat = therapyCategories.find((c) => c.id === therapy.category);
   const code = String(index + 1).padStart(2, "0");
   return (
@@ -37,6 +37,26 @@ export function TherapyCard({ therapy, index = 0, compact = false }: { therapy: 
         <span aria-hidden className="absolute bottom-3 right-4 font-display text-lg italic text-ivory/70">{code}</span>
       </Link>
 
+      {minimal ? (
+        <div className="flex flex-1 flex-col p-6 sm:p-7">
+          <h3 className="font-display text-[1.75rem] font-medium leading-tight text-forest">
+            <Link href={`/services/${therapy.slug}`} className="hover:text-botanical">{therapy.name}</Link>
+          </h3>
+          <div className="mt-4">
+            <p className="eyebrow mb-1 text-[0.64rem] text-gold">Procedure</p>
+            <p className="line-clamp-3 text-[0.95rem] leading-relaxed text-earth/85">{therapy.procedure}</p>
+          </div>
+          <div className="mt-auto pt-6">
+            <Link
+              href={`/services/${therapy.slug}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-ivory transition-colors hover:bg-botanical"
+            >
+              Details
+              <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      ) : (
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="font-display text-[1.75rem] font-medium leading-tight text-forest">
           <Link href={`/services/${therapy.slug}`} className="hover:text-botanical">{therapy.name}</Link>
@@ -96,6 +116,7 @@ export function TherapyCard({ therapy, index = 0, compact = false }: { therapy: 
           </div>
         </div>
       </div>
+      )}
     </motion.article>
   );
 }

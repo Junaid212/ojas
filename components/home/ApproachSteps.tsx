@@ -1,89 +1,162 @@
-"use client";
-
-import { useRef, useState } from "react";
-import { registerGsap, useIsoLayoutEffect } from "@/lib/gsap";
-import { personalisedCare } from "@/data/siteContent";
-import { Container } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { MessageCircleHeart, ClipboardCheck, Leaf, Sprout, type LucideIcon } from "lucide-react";
+import { Reveal } from "@/components/animations/Reveal";
 
 /**
- * Personalised healthcare approach.
- * Desktop: the section is pinned with GSAP ScrollTrigger and the four stages advance with scroll.
- * Mobile / reduced motion: a simple stacked list.
+ * "Personalised care" poster section.
+ * Laid out on fixed canvases measured in container-width units (1cqw = 1% of the canvas width), so every element keeps
+ * the exact proportions of the design: a 1910 × 1067 canvas on desktop, a 330 × 407 canvas on phones/tablets.
+ * All numbers below are pixel measurements from those two reference designs.
  */
-export function ApproachSteps() {
-  const root = useRef<HTMLElement>(null);
-  const pin = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const steps = personalisedCare.steps;
 
-  useIsoLayoutEffect(() => {
-    const el = root.current;
-    const pinEl = pin.current;
-    if (!el || !pinEl) return;
-    const { gsap, ScrollTrigger } = registerGsap();
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top top",
-        end: () => `+=${window.innerHeight * 0.75 * steps.length}`,
-        pin: pinEl,
-        scrub: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999)));
-          if (bar.current) bar.current.style.transform = `scaleY(${self.progress})`;
-        },
-      });
-    });
-    return () => mm.revert();
-  }, [steps.length]);
+const olive = "#4b5a2b";
+const gold = "#b79c66";
+const rule = "#9c8a5c";
 
+const steps: { n: string; title: string; text: string; Icon: LucideIcon }[] = [
+  { n: "01", title: "Understand", text: "Personalised Consultations That Put You First.", Icon: MessageCircleHeart },
+  { n: "02", title: "Assess", text: "Understanding Your Whole Health, Beyond Symptoms.", Icon: ClipboardCheck },
+  { n: "03", title: "Care", text: "Tailored Therapies for Your Unique Needs.", Icon: Leaf },
+  { n: "04", title: "Sustain", text: "Lifestyle Guidance for Lasting Wellness.", Icon: Sprout },
+];
+
+interface Cfg {
+  w: number; // reference canvas width (px)
+  h: number; // reference canvas height (px)
+  vLine1: { x: number; top: number; h: number };
+  vText: { x: number; cy: number; fs: number };
+  vLine2: { x: number; top: number };
+  heading: { x: number; top: number; fs: number; lh: number };
+  sub: { x: number; top: number; fs: number; lineX: number; lineW: number; lineY: number };
+  cols: { x: number; y: number }[]; // top-left of each step (icon top)
+  step: { icon: number; numDy: number; numFs: number; titleDy: number; titleFs: number; textDy: number; textFs: number; textLh: number; textW: number };
+  dividers: { x: number; top: number; h: number }[];
+  star: { x: number; y: number; size: number };
+  bLine: { x1: number; x2: number; y: number };
+  bText: { x: number; top: number; fs: number };
+  circle: { x: number; top: number; w: number };
+  main: { x: number; top: number; w: number };
+}
+
+const desktop: Cfg = {
+  w: 1610,
+  h: 1107,
+  vLine1: { x: 48, top: 97, h: 196 },
+  vText: { x: 48, cy: 491, fs: 22 },
+  vLine2: { x: 48, top: 700 },
+  heading: { x: 268, top: 105, fs: 130, lh: 130 },
+  sub: { x: 283, top: 385, fs: 26, lineX: 918, lineW: 122, lineY: 401 },
+  cols: [
+    { x: 282, y: 565 },
+    { x: 505, y: 565 },
+    { x: 728, y: 565 },
+    { x: 951, y: 565 },
+  ],
+  step: { icon: 78, numDy: 84, numFs: 22, titleDy: 113, titleFs: 24, textDy: 153, textFs: 17, textLh: 22.5, textW: 128 },
+  dividers: [
+    { x: 470, top: 593, h: 192 },
+    { x: 693, top: 593, h: 192 },
+    { x: 916, top: 593, h: 192 },
+  ],
+  star: { x: 303, y: 900, size: 50 },
+  bLine: { x1: 280, x2: 873, y: 900 },
+  bText: { x: 314, top: 932, fs: 24 },
+  circle: { x: 867, top: 812, w: 252 },
+  main: { x: 979, top: 86, w: 823 },
+};
+
+const mobile: Cfg = {
+  w: 330,
+  h: 458,
+  vLine1: { x: 17, top: 40, h: 52 },
+  vText: { x: 17, cy: 178, fs: 9 },
+  vLine2: { x: 17, top: 258 },
+  heading: { x: 44, top: 19, fs: 37, lh: 36 },
+  sub: { x: 47, top: 90, fs: 10, lineX: 281, lineW: 30, lineY: 98 },
+  cols: [
+    { x: 44, y: 128 },
+    { x: 118, y: 128 },
+    { x: 44, y: 254 },
+    { x: 118, y: 254 },
+  ],
+  step: { icon: 27, numDy: 31, numFs: 9.4, titleDy: 43, titleFs: 11.5, textDy: 62, textFs: 7.9, textLh: 10.2, textW: 58 },
+  dividers: [
+    { x: 108, top: 133, h: 92 },
+    { x: 108, top: 259, h: 92 },
+  ],
+  star: { x: 55, y: 394, size: 14 },
+  bLine: { x1: 50, x2: 205, y: 394 },
+  bText: { x: 58, top: 406, fs: 6.3 },
+  circle: { x: 218, top: 378, w: 74 },
+  main: { x: 162, top: 112, w: 184 },
+};
+
+function Poster({ c, className, id }: { c: Cfg; className: string; id: string }) {
+  const u = (px: number) => `${((px / c.w) * 100).toFixed(3)}cqw`;
+  const s = c.step;
   return (
-    <section ref={root} aria-labelledby="approach-title" className="relative bg-cream">
-      <div ref={pin} className="relative flex items-center py-20 sm:py-28 lg:min-h-screen lg:py-0">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading eyebrow="Personalised healthcare" title={personalisedCare.title} id="approach-title" />
-            <p className="font-display mt-6 text-2xl italic leading-snug text-botanical">{personalisedCare.lead}</p>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-earth/80">{personalisedCare.body}</p>
-          </div>
+    <div className={className} style={{ aspectRatio: `${c.w} / ${c.h}`, containerType: "inline-size", ["--ar" as string]: c.w / c.h }}>
+      {/* big herb image (behind the text) */}
+      <Image aria-hidden src="/images/cover/p-care.webp" alt="" width={2400} height={2400} sizes={c.w > 1000 ? "50vw" : "70vw"} priority={false} className="pointer-events-none absolute" style={{ left: u(c.main.x), top: u(c.main.top), width: u(c.main.w), height: "auto" }} />
 
-          <ol className="relative space-y-3 pl-8 sm:pl-10">
-            <span aria-hidden className="absolute left-[11px] top-3 bottom-3 w-px bg-forest/15 sm:left-[15px]" />
-            <div ref={bar} aria-hidden className="absolute left-[11px] top-3 bottom-3 w-px origin-top bg-botanical sm:left-[15px]" style={{ transform: "scaleY(0)" }} />
-            {steps.map((s, i) => {
-              const on = i <= active;
-              const current = i === active;
-              return (
-                <li key={s.step} aria-current={current ? "step" : undefined} className="relative">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute -left-8 top-6 grid size-6 place-items-center rounded-full border text-[0.6rem] font-bold transition-all duration-500 sm:-left-10 sm:size-8",
-                      on ? "border-forest bg-forest text-ivory" : "border-forest/25 bg-ivory text-forest/50 motion-reduce:border-forest motion-reduce:bg-forest motion-reduce:text-ivory",
-                    )}
-                  >
-                    {s.step}
-                  </span>
-                  <div
-                    className={cn(
-                      "rounded-2xl p-6 transition-all duration-500 sm:p-7",
-                      current ? "glass-light -translate-y-0.5 shadow-[0_26px_50px_-28px_rgba(24,61,43,0.6)]" : "bg-ivory/50 lg:opacity-60 motion-reduce:opacity-100",
-                    )}
-                  >
-                    <h3 className="font-display text-3xl text-forest">{s.title}</h3>
-                    <p className="mt-2 leading-relaxed text-earth/80">{s.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </Container>
-      </div>
+      {/* vertical rail */}
+      <span aria-hidden className="absolute" style={{ left: u(c.vLine1.x), top: u(c.vLine1.top), height: u(c.vLine1.h), width: 1, background: rule }} />
+      <span className="absolute whitespace-nowrap uppercase" style={{ left: u(c.vText.x), top: u(c.vText.cy), fontSize: u(c.vText.fs), letterSpacing: "0.38em", color: olive, writingMode: "vertical-rl", transform: "translate(-50%, -50%) rotate(180deg)" }}>
+        Personalised Care
+      </span>
+      <span aria-hidden className="absolute bottom-0" style={{ left: u(c.vLine2.x), top: u(c.vLine2.top), width: 1, background: rule }} />
+
+      {/* heading + subtitle */}
+      <h2 id={id} className="font-display absolute whitespace-nowrap font-medium" style={{ left: u(c.heading.x), top: u(c.heading.top), fontSize: u(c.heading.fs), lineHeight: u(c.heading.lh), color: olive }}>
+        Personalised Care,
+        <br />
+        Individual Needs.
+      </h2>
+      <p className="absolute whitespace-nowrap text-[#1b1b1b]" style={{ left: u(c.sub.x), top: u(c.sub.top), fontSize: u(c.sub.fs), lineHeight: 1.3 }}>
+        Personalised Ayurvedic Care for Holistic Healing.
+      </p>
+      <span aria-hidden className="absolute" style={{ left: u(c.sub.lineX), top: u(c.sub.lineY), width: u(c.sub.lineW), height: 1, background: gold }} />
+
+      {/* four steps */}
+      <ol>
+        {steps.map(({ n, title, text, Icon }, i) => {
+          const p = c.cols[i];
+          return (
+            <li key={n}>
+              <Icon aria-hidden className="absolute" strokeWidth={1.1} style={{ left: u(p.x), top: u(p.y), width: u(s.icon), height: u(s.icon), color: gold }} />
+              <span className="font-display absolute" style={{ left: u(p.x), top: u(p.y + s.numDy), fontSize: u(s.numFs), lineHeight: 1.2, color: gold }}>{n}</span>
+              <h3 className="font-display absolute font-medium" style={{ left: u(p.x), top: u(p.y + s.titleDy), fontSize: u(s.titleFs), lineHeight: 1.2, color: olive }}>{title}</h3>
+              <p className="absolute text-[#2a2a2a]" style={{ left: u(p.x), top: u(p.y + s.textDy), width: u(s.textW), fontSize: u(s.textFs), lineHeight: u(s.textLh) }}>{text}</p>
+            </li>
+          );
+        })}
+      </ol>
+      {c.dividers.map((d, i) => (
+        <span key={i} aria-hidden className="absolute" style={{ left: u(d.x), top: u(d.top), height: u(d.h), width: 1, background: rule }} />
+      ))}
+
+      {/* closing line */}
+      <svg aria-hidden viewBox="-10 -10 20 20" className="absolute" style={{ left: u(c.star.x - c.star.size / 2), top: u(c.star.y - c.star.size / 2), width: u(c.star.size), height: u(c.star.size), color: "#a58b5b" }}>
+        <path d="M0 -9 C0.8 -3 3 -0.8 9 0 C3 0.8 0.8 3 0 9 C-0.8 3 -3 0.8 -9 0 C-3 -0.8 -0.8 -3 0 -9Z" fill="currentColor" />
+      </svg>
+      <span aria-hidden className="absolute" style={{ left: u(c.bLine.x1), top: u(c.bLine.y), width: u(c.bLine.x2 - c.bLine.x1), height: 1, background: "#b39f73" }} />
+      <p className="absolute whitespace-nowrap uppercase text-[#161616]" style={{ left: u(c.bText.x), top: u(c.bText.top), fontSize: u(c.bText.fs), letterSpacing: "0.12em", lineHeight: 1.3 }}>
+        Traditional Care. Lasting Wellness
+      </p>
+      <Image aria-hidden src="/images/cover/pc-circle-img.webp" alt="" width={1200} height={1200} sizes="20vw" className="pointer-events-none absolute" style={{ left: u(c.circle.x), top: u(c.circle.top), width: u(c.circle.w), height: "auto" }} />
+    </div>
+  );
+}
+
+export function ApproachSteps() {
+  return (
+    <section aria-labelledby="approach-title" className="relative overflow-hidden bg-ivory pb-4 pt-0 lg:flex lg:min-h-[90svh] lg:items-center lg:justify-center lg:py-0 ">
+      <Reveal y={24} className="w-full">
+        {/* phones & tablets */}
+        <Poster id="approach-title" c={mobile} className="relative mx-auto w-full max-w-[560px] lg:hidden" />
+        {/* desktop */}
+        <Poster id="approach-title-lg" c={desktop} className="relative mx-auto hidden w-[min(100%,calc((100svh-var(--header-h)-1.5rem)*1.79))] lg:block" />
+      </Reveal>
     </section>
   );
 }

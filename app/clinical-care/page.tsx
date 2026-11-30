@@ -58,8 +58,14 @@ export default function ClinicalCarePage() {
       </Section>
 
       {/* Services */}
-      <Section tone="forest" aria-labelledby="services-title" className="overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute -left-24 top-1/3 size-[30rem] rounded-full bg-botanical/25 blur-3xl" />
+      <Section tone="forest" aria-labelledby="services-title" className="isolate overflow-x-clip">
+        {/* background photo — pinned on tablet/desktop, two static copies on phones (nothing pinned, so no jitter) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+          <div className="absolute inset-x-0 top-0 aspect-[1400/1318] bg-[url('/images/cover/thrp-bg-m.webp')] bg-cover bg-top [mask-image:linear-gradient(to_bottom,black_65%,transparent)] md:hidden" />
+          <div className="absolute inset-x-0 bottom-0 aspect-[1400/1318] bg-[url('/images/cover/thrp-bg-m.webp')] bg-cover bg-bottom [mask-image:linear-gradient(to_top,black_65%,transparent)] md:hidden" />
+          <div className="sticky top-0 hidden h-[100svh] bg-[url('/images/cover/thrp-bg.webp')] bg-cover bg-center bg-no-repeat md:block" />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,42,29,0.55),rgba(24,61,43,0.45))]" />
         <Container className="relative">
           <SectionHeading eyebrow="Clinical care services" title="Six ways we support your health" id="services-title" tone="dark" />
           <ul className="mt-14 space-y-5">
@@ -67,7 +73,7 @@ export default function ClinicalCarePage() {
               <li key={s.slug} id={s.slug} className="scroll-mt-28">
                 <Reveal className="glass-dark grid gap-6 rounded-3xl p-7 sm:p-10 lg:grid-cols-[auto_1fr_1fr] lg:items-center lg:gap-12">
                   <div className="flex items-center gap-5 lg:block">
-                    <span className="grid size-16 place-items-center rounded-2xl bg-gold text-forest-deep">
+                    <span className="grid size-16 place-items-center rounded-2xl border border-ivory/30 bg-gradient-to-br from-ivory/25 to-ivory/5 text-gold shadow-[0_10px_30px_-12px_rgba(8,24,16,0.7),inset_0_1px_0_rgba(245,241,230,0.35)] backdrop-blur-md">
                       <ClinicalIcon name={s.icon} className="size-8" />
                     </span>
                     <span className="font-display text-5xl italic text-ivory/30 lg:mt-4 lg:block">0{i + 1}</span>

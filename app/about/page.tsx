@@ -7,6 +7,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { brand } from "@/data/brand";
 import { whatIsOjas, philosophy, personalisedCare, holisticApproach, brandMessage, quote } from "@/data/siteContent";
+import { ApproachSteps } from "@/components/home/ApproachSteps";
 
 export const metadata: Metadata = {
   title: "About Ojas",
@@ -39,7 +40,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Meaning of Ojas */}
-      <Section tone="cream" aria-labelledby="meaning-title">
+      {/* <Section tone="cream" aria-labelledby="meaning-title">
         <Container className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow="Meaning of Ojas in Ayurveda" title={whatIsOjas.title} id="meaning-title" />
@@ -66,10 +67,10 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </Container>
-      </Section>
+      </Section> */}
 
       {/* Healthcare beyond symptoms + philosophy */}
-      <Section tone="forest" aria-labelledby="beyond-title" className="overflow-hidden">
+      {/* <Section tone="forest" aria-labelledby="beyond-title" className="overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -right-32 top-0 size-[32rem] rounded-full bg-botanical/25 blur-3xl" />
         <Container className="relative">
           <SectionHeading eyebrow="Healthcare beyond symptoms" title={philosophy.lead} id="beyond-title" tone="dark" />
@@ -89,10 +90,10 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </Container>
-      </Section>
+      </Section> */}
 
       {/* Personalised care */}
-      <Section aria-labelledby="personal-title">
+      {/* <Section aria-labelledby="personal-title">
         <Container>
           <SectionHeading eyebrow="Personalised care" title={personalisedCare.lead} id="personal-title" />
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-earth/80">{personalisedCare.body}</p>
@@ -106,20 +107,42 @@ export default function AboutPage() {
             ))}
           </Reveal>
         </Container>
-      </Section>
+      </Section> */}
+      <ApproachSteps />
 
       {/* Holistic healing approach */}
-      <Section tone="cream" aria-labelledby="holistic-title">
-        <Container className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+      <Section tone="cream" aria-labelledby="holistic-title" className="overflow-hidden !py-14 sm:!py-20">
+        {/* drifting leaves (decorative) */}
+        {[
+          { c: "-left-3 -top-3 w-14 -rotate-[35deg] opacity-70 sm:left-2 sm:w-20", s: "betel", b: "" },
+          { c: "right-[4%] -top-3 w-14 rotate-[28deg] sm:w-20", s: "neem", b: "" },
+          { c: "left-[40%] top-[30%] hidden w-10 rotate-[160deg] opacity-40 blur-[3px] lg:block", s: "tulsi", b: "" },
+          { c: "right-[2%] bottom-[6%] w-16 rotate-[24deg] opacity-80 sm:w-24", s: "moringa", b: "" },
+          { c: "left-[34%] -bottom-4 w-12 -rotate-[28deg] opacity-70 sm:w-16", s: "bay", b: "" },
+        ].map((l) => (
+          <Image key={l.s} aria-hidden src={`/leaves/leaf-${l.s}.svg`} alt="" width={100} height={214} unoptimized className={`drift pointer-events-none absolute opacity-90 ${l.c}`} />
+        ))}
+        <Container className="relative grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Holistic healing" title={holisticApproach.title} id="holistic-title" />
-            <p className="mt-6 text-lg leading-relaxed text-earth/80">{holisticApproach.text}</p>
+            <p className="eyebrow mb-3 flex items-center gap-3 text-[0.62rem] text-botanical">
+              <span aria-hidden className="h-px w-7 bg-botanical/60" />
+              Holistic healing
+            </p>
+            <h2 id="holistic-title" className="font-display max-w-md text-[2rem] leading-[1.12] text-forest sm:text-[2.4rem]">
+              {holisticApproach.title}
+            </h2>
+            <ImageReveal
+              src="/images/cover/hp.webp"
+              alt="Brass mortar and pestle with medicinal leaves, herbs, oils and cupping glasses"
+              className="mt-6 aspect-[4/3] w-full max-w-[26rem]"
+              rounded="rounded-3xl"
+            />
           </div>
-          <Reveal as="ul" stagger={0.1} className="space-y-0">
+          <Reveal as="ol" stagger={0.1} className="lg:mt-3">
             {holisticApproach.points.map((p, i) => (
-              <li key={p} className="flex items-baseline gap-5 border-t border-forest/15 py-5 last:border-b">
-                <span className="font-display text-2xl italic text-gold">0{i + 1}</span>
-                <span className="font-display text-2xl leading-snug text-forest">{p}</span>
+              <li key={p} className="flex items-baseline gap-4 border-t border-forest/15 py-5 last:border-b sm:gap-5 sm:py-[1.15rem]">
+                <span className="font-display text-base italic text-gold">0{i + 1}</span>
+                <span className="font-display text-[1.25rem] leading-snug text-forest sm:text-[1.4rem]">{p}</span>
               </li>
             ))}
           </Reveal>
@@ -127,14 +150,14 @@ export default function AboutPage() {
       </Section>
 
       {/* Quote */}
-      <section aria-label="Philosophy quote" className="bg-ivory py-24 sm:py-32">
+      {/* <section aria-label="Philosophy quote" className="bg-ivory py-24 sm:py-32">
         <Container>
           <figure className="mx-auto max-w-4xl text-center">
             <blockquote className="font-display text-3xl italic leading-[1.25] text-forest sm:text-5xl">“{quote.text}”</blockquote>
             <figcaption className="eyebrow mt-8 text-botanical">{quote.attribution}</figcaption>
           </figure>
         </Container>
-      </section>
+      </section> */}
 
     </>
   );

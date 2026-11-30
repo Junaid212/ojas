@@ -29,8 +29,9 @@ export default function HomePage() {
       <Philosophy />
       {/* <ApproachSteps /> */}
       {/* <HealthConcernsSection /> */}
-      <ClinicalPreview />
       <TherapiesPreview />
+      <ClinicalPreview />
+      
       <WhyOjas />
       <QuoteSection />
     </>

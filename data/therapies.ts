@@ -171,7 +171,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "60 mins", price: 1000 }],
     durationLabel: "60 mins",
     priceLabel: "₹1000",
-    image: img("Abhyangam"),
+    image: img("abhyangam"),
     imageAlt: "Abhyangam + Sweda — Ayurveda oil therapy chosen according to body type",
   },
   {
@@ -379,7 +379,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "20 mins", price: 200 }],
     durationLabel: "20 mins",
     priceLabel: "₹200",
-    image: img("acupuncture"),
+    image: img("Acupuncture"),
     imageAlt: "Acupuncture — fine sterile needles placed along the back",
   },
 
