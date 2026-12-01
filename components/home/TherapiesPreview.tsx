@@ -9,7 +9,7 @@ import { TherapyGlassCards } from "./TherapyGlassCards";
 export function TherapiesPreview() {
   const featured = featuredTherapySlugs.map(getTherapy).filter((t): t is Therapy => Boolean(t));
   return (
-    <section aria-labelledby="therapies-preview-title" className="relative isolate overflow-x-clip bg-[#545A39] py-16 text-ivory sm:py-24">
+    <section aria-labelledby="therapies-preview-title" className="relative isolate overflow-x-clip [overflow-anchor:none] bg-[#545A39] py-16 text-ivory sm:py-24">
       {/* background photo. Phones: two static copies (top and bottom) — no pinned layer, so nothing can shake while the cards stack.
           Tablet/desktop: pinned to the viewport while the section scrolls. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">

@@ -115,7 +115,7 @@ export const therapies: Therapy[] = [
     ],
     durationLabel: "30/45 mins",
     priceLabel: "₹800 / ₹1000",
-    image: img("shirodhara"),
+    image: img("shirodara"),
     imageAlt: "Shirodhara — a steady stream of lukewarm medicated oil on the forehead",
   },
   {
@@ -129,7 +129,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "20 mins", price: 400 }],
     durationLabel: "20 mins",
     priceLabel: "₹400",
-    image: img("netra"),
+    image: img("netra-seka"),
     imageAlt: "Netra Seka — warm medicated liquid poured over the closed eyes",
   },
   {
@@ -171,7 +171,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "60 mins", price: 1000 }],
     durationLabel: "60 mins",
     priceLabel: "₹1000",
-    image: img("abhyangam"),
+    image: img("a-sweda"),
     imageAlt: "Abhyangam + Sweda — Ayurveda oil therapy chosen according to body type",
   },
   {
@@ -187,7 +187,7 @@ export const therapies: Therapy[] = [
     ],
     durationLabel: "20/30 mins",
     priceLabel: "₹400 / ₹500",
-    image: img("pada-abhyangam"),
+    image: img("pada-a"),
     imageAlt: "Pada Abhyangam — traditional foot therapy with Ayurveda oils",
   },
   {
@@ -207,7 +207,7 @@ export const therapies: Therapy[] = [
     ],
     durationLabel: "30/45 mins",
     priceLabel: "₹500 / ₹1000",
-    image: img("kizhi"),
+    image: img("kizi"),
     imageAlt: "Kizhi (Pinda Sweda) — warm herbal bags applied to the body",
   },
   {
@@ -236,7 +236,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "45 mins", price: 1000 }],
     durationLabel: "45 mins",
     priceLabel: "₹1000",
-    image: img("dhanyamla-dhara"),
+    image: img("dhanyamla-dara"),
     imageAlt: "Dhanyamla Dhara — medicated liquid poured over the back from brass vessels",
   },
   {
@@ -365,7 +365,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "30 mins", price: 1200 }],
     durationLabel: "30 mins",
     priceLabel: "₹1200",
-    image: img("full-body-hijama"),
+    image: img("fb-hijama"),
     imageAlt: "Full Body Hijama — cups applied across the back",
   },
   {
@@ -379,7 +379,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "20 mins", price: 200 }],
     durationLabel: "20 mins",
     priceLabel: "₹200",
-    image: img("Acupuncture"),
+    image: img("acupuntures"),
     imageAlt: "Acupuncture — fine sterile needles placed along the back",
   },
 
@@ -395,7 +395,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "75 mins", price: 2000 }],
     durationLabel: "75 mins",
     priceLabel: "₹2000",
-    image: img("hijama-wellness-experience"),
+    image: img("hw-exp"),
     imageAlt: "Hijama Wellness Experience — full-body massage before Hijama",
   },
   {
@@ -409,7 +409,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "90 mins", price: 1700 }],
     durationLabel: "90 mins",
     priceLabel: "₹1700",
-    image: img("deep-relaxation-ritual"),
+    image: img("deep-relaxation"),
     imageAlt: "Deep Relaxation Ritual — warm medicated oil poured over the back",
   },
   {
@@ -436,7 +436,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "90 mins", price: 1700 }],
     durationLabel: "90 mins",
     priceLabel: "₹1700",
-    image: img("pain-and-stiffness-care"),
+    image: img("pain-care"),
     imageAlt: "Pain & Stiffness Care — warm oil therapy along the back",
   },
 ];

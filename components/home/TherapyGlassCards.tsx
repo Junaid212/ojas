@@ -13,43 +13,95 @@ export function TherapyGlassCards({ therapies }: { therapies: Therapy[] }) {
 
   useIsoLayoutEffect(() => {
     const list = listRef.current;
-    if (!list || prefersReducedMotion()) return;
-    const { gsap } = registerGsap();
-    const ctx = gsap.context(() => {
-      const cards = Array.from(list.children) as HTMLElement[];
+    if (!list) return;
+    const { gsap, ScrollTrigger } = registerGsap();
+    const cards = Array.from(list.children) as HTMLElement[];
+    const reduced = prefersReducedMotion();
+    const mm = gsap.matchMedia();
+
+    /* PHONES — a pinned stack. ONE element (the list) is pinned by ScrollTrigger (position: fixed, which the browser keeps
+       perfectly still while scrolling); the cards inside are plain absolutely-positioned boxes that a scrubbed timeline
+       slides up over each other. No per-card position:sticky, so nothing can fight the browser's scrolling. */
+    mm.add("(max-width: 767px)", () => {
+      if (reduced) return;
+      list.dataset.stack = "1";
+      // the pinned box is exactly as tall as the tallest card plus the little peeks of the cards underneath
+      const fit = () => {
+        list.style.height = "";
+        const tallest = Math.max(...cards.map((c) => (c.firstElementChild as HTMLElement | null)?.offsetHeight ?? c.offsetHeight));
+        list.style.height = `${tallest + (cards.length - 1) * 12}px`;
+      };
+      fit();
+      ScrollTrigger.addEventListener("refreshInit", fit);
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 84;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: list,
+          start: `top top+=${headerH + 12}`,
+          end: () => `+=${(cards.length - 1) * window.innerHeight * 0.65}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      cards.slice(1).forEach((card, i) => {
+        tl.fromTo(card, { y: () => window.innerHeight }, { y: 0, ease: "none", duration: 1, immediateRender: true }, i);
+      });
+      return () => {
+        ScrollTrigger.removeEventListener("refreshInit", fit);
+        list.style.height = "";
+        delete list.dataset.stack;
+        gsap.set(cards, { clearProps: "transform" });
+      };
+    });
+
+    /* TABLET / DESKTOP — grid; the cards fly in from outside the section, once each. */
+    mm.add("(min-width: 768px)", () => {
+      if (reduced) return;
       const lr = list.getBoundingClientRect();
       const centre = lr.left + lr.width / 2;
       const vw = window.innerWidth;
+      const triggers: ScrollTrigger[] = [];
+      const tweens: gsap.core.Tween[] = [];
       cards.forEach((card, i) => {
         const r = card.getBoundingClientRect();
         const cx = r.left + r.width / 2;
         const side = cx < centre - 40 ? -1 : cx > centre + 40 ? 1 : 0;
-        // animate the inner card, never the sticky <li> itself (transforms on a sticky element make it shake on phones)
         const inner = (card.firstElementChild as HTMLElement) ?? card;
-        gsap.from(inner, {
-          x: side * vw * 0.7,
-          y: side === 0 ? 160 : 60,
-          rotate: side * 8,
-          scale: 0.85,
-          opacity: 0,
-          duration: 1.25,
-          delay: (i % 3) * 0.12,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: card, start: "top 90%", once: true },
-        });
+        gsap.set(inner, { x: side * vw * 0.7, y: side === 0 ? 160 : 60, rotate: side * 8, scale: 0.85, opacity: 0 });
+        // a one-shot tween started by the trigger (not driven by it), so a ScrollTrigger refresh can never rewind or replay it
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: card,
+            start: "top 90%",
+            once: true,
+            onEnter: () => {
+              tweens.push(
+                gsap.to(inner, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 1.25, delay: (i % 3) * 0.12, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }),
+              );
+            },
+          }),
+        );
       });
-    }, list);
-    return () => ctx.revert();
+      return () => {
+        triggers.forEach((t) => t.kill());
+        tweens.forEach((t) => t.kill());
+        gsap.set(cards.map((c) => c.firstElementChild), { clearProps: "transform,opacity" });
+      };
+    });
+
+    return () => mm.revert();
   }, [therapies.length]);
 
   return (
-    <ul ref={listRef} className="md:grid md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+    <ul ref={listRef} className="group/stack md:grid md:grid-cols-2 md:gap-6 xl:grid-cols-3 max-md:data-[stack]:relative">
       {therapies.map((t, i) => {
         const cat = therapyCategories.find((c) => c.id === t.category);
         const label = cat?.group === "Treatment combinations" ? "Combination" : cat?.group === "Other therapies" ? "Supportive" : "Ayurvedic";
         return (
-          <li key={t.slug} className="sticky mb-8 md:static md:mb-0" style={{ top: `calc(var(--header-h) + 0.75rem + ${i * 12}px)` }}>
+          <li key={t.slug} style={{ ["--o" as string]: `${i * 12}px` }} className="mb-6 md:mb-0 max-md:group-data-[stack]/stack:absolute max-md:group-data-[stack]/stack:inset-x-0 max-md:group-data-[stack]/stack:top-[var(--o)] max-md:group-data-[stack]/stack:mb-0">
             <article className="group flex h-full flex-col max-md:bg-[#4b5232] max-md:backdrop-blur-none overflow-hidden rounded-3xl border border-ivory/20 bg-gradient-to-br from-ivory/[0.16] to-ivory/[0.05] p-3 shadow-[0_24px_60px_-28px_rgba(8,24,16,0.7),inset_0_1px_0_rgba(245,241,230,0.25)] backdrop-blur-xl transition-[translate,border-color] duration-500 hover:-translate-y-1.5 hover:border-gold/50">
               <Link href={`/services/${t.slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-2xl" aria-label={`${t.name} — details`}>
                 <Image

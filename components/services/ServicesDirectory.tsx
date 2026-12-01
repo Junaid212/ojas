@@ -21,7 +21,7 @@ export function ServicesDirectory() {
   return (
     <div>
       <div className="sticky top-[var(--header-h)] z-30 -mx-5 border-b border-forest/10 bg-ivory/85 px-5 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-        <div role="tablist" aria-label="Filter therapies by category" className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto">
+        <div role="tablist" aria-label="Filter therapies by category" className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto md:flex-wrap md:overflow-visible">
           {chips.map((c) => {
             const active = filter === c.id;
             return (
@@ -59,7 +59,7 @@ export function ServicesDirectory() {
                 {cats.map((c) => {
                   const items = therapies.filter((t) => t.category === c.id);
                   return (
-                    <div key={c.id} id={c.id} className="scroll-mt-40">
+                    <div key={c.id} id={c.id} className="scroll-mt-48">
                       <div className="max-w-2xl">
                         <h3 className="font-display text-2xl text-botanical sm:text-3xl">{c.title}</h3>
                         <p className="mt-2 text-earth/75">{c.blurb}</p>
