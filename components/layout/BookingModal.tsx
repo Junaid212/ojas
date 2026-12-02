@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, MessageCircle, X } from "lucide-react";
+import { CheckCircle2, ChevronDown, MessageCircle, X } from "lucide-react";
 import { whatsappLink } from "@/data/brand";
 import { therapies } from "@/data/therapies";
 import { clinicalServices } from "@/data/clinicalCare";
@@ -163,16 +163,20 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                   </div>
                   <div>
                     <label htmlFor="bk-treatment" className={label}>Treatment</label>
-                    <input id="bk-treatment" name="treatment" list="bk-treatments" autoComplete="off" value={values.treatment} onChange={set("treatment")} className={cn(field, "border-[#d7dfc6]")} placeholder="Choose or type a treatment" />
-                    <datalist id="bk-treatments">
-                      {treatmentOptions.map((t) => (
-                        <option key={t} value={t} />
-                      ))}
-                    </datalist>
+                    <div className="relative">
+                      <select id="bk-treatment" name="treatment" value={values.treatment} onChange={(e) => setValues((v) => ({ ...v, treatment: e.target.value }))} className={cn(field, "appearance-none truncate pr-11 border-[#d7dfc6]", !values.treatment && "text-earth/50")}>
+                        <option value="">Choose a treatment</option>
+                        {treatmentOptions.map((t) => (
+                          <option key={t} value={t} className="text-forest">{t}</option>
+                        ))}
+                        <option value="Other / not sure" className="text-forest">Other / not sure</option>
+                      </select>
+                      <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-earth/60" />
+                    </div>
                   </div>
                   <div>
                     <label htmlFor="bk-date" className={label}>Preferred date</label>
-                    <input id="bk-date" name="date" type="date" min={todayISO()} value={values.date} onChange={set("date")} className={cn(field, "border-[#d7dfc6]")} />
+                    <input id="bk-date" name="date" type="date" min={todayISO()} value={values.date} onChange={set("date")} className={cn(field, "block h-[3.1rem] min-w-0 max-w-full appearance-none border-[#d7dfc6] pr-3 text-left [&::-webkit-date-and-time-value]:text-left [&::-webkit-datetime-edit]:p-0")} />
                   </div>
 
                   <button type="submit" className="inline-flex min-h-[3.4rem] w-full items-center justify-center gap-2.5 rounded-full bg-[#1fa855] px-6 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_14px_30px_-14px_rgba(31,168,85,0.9)] transition-colors hover:bg-[#188f47]">
