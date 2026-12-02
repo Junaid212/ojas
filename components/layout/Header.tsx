@@ -9,9 +9,11 @@ import { Menu, X, Phone } from "lucide-react";
 import { navLinks, brand, contact } from "@/data/brand";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { useBooking } from "./BookingModal";
 
 export function Header() {
   const pathname = usePathname();
+  const { openBooking } = useBooking();
   const [scrolled, setScrolled] = useState(false);
   const [openAt, setOpenAt] = useState<string | null>(null);
   // the drawer is "open" only for the page it was opened on, so navigating closes it
@@ -98,7 +100,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <div className="hidden lg:block">
-              <Button href="/contact" variant={light ? "gold" : "brand-green"} className="min-h-11 px-6 py-2.5 text-sm">
+              <Button onClick={openBooking} variant={light ? "gold" : "brand-green"} className="min-h-11 px-6 py-2.5 text-sm">
                 Book a Consultation
               </Button>
             </div>
@@ -180,7 +182,7 @@ export function Header() {
                 ))}
               </nav>
               <div className="mt-auto space-y-5">
-                <Button href="/contact" variant="gold" className="w-full">
+                <Button onClick={() => { setOpen(false); openBooking(); }} variant="gold" className="w-full">
                   Book a Consultation
                 </Button>
                 <a href={contact.phoneHref} className="flex min-h-12 items-center justify-center gap-2 text-ivory/80">

@@ -263,7 +263,7 @@ export const therapies: Therapy[] = [
     options: [{ duration: "30 mins", price: 500 }],
     durationLabel: "30 mins",
     priceLabel: "₹500",
-    image: img("kati"),
+    image: img("kati-basti"),
     imageAlt: "Kati Basti — warm medicated oil held in a dough dam on the lower back",
   },
   {
