@@ -11,11 +11,24 @@ import { TherapiesPreview } from "@/components/home/TherapiesPreview";
 import { WhyOjas } from "@/components/home/WhyOjas";
 import { QuoteSection } from "@/components/home/QuoteSection";
 
-export const metadata: Metadata = {
-  title: { absolute: "OJAS — Ayurveda & Holistic Healing | Essence of Life." },
+
+export const metadata = {
+  title: "OJAS - Ayurveda & Holistic Healing | Essence of Life.",
   description:
     "Ojas is a centre for Ayurvedic healthcare and holistic healing in Mangalore. Healthcare that looks beyond symptoms — traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
-  alternates: { canonical: "/" },
+  keywords: [
+    "Ayurvedic healthcare",
+    "Ayurvedic treatments",
+    "holistic healing",
+  ],
+  openGraph: {
+    title: "OJAS - Ayurveda & Holistic Healing | Essence of Life.",
+    description:
+      "Ojas is a centre for Ayurvedic healthcare and holistic healing in Mangalore. Healthcare that looks beyond symptoms — traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+    url: "https://ojasayurveda.com/",
+    siteName: "OJAS - Ayurveda & Holistic Healing | Essence of Life.",
+    type: "website",
+  },
 };
 
 export default function HomePage() {

@@ -22,31 +22,74 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "http://localhost:3000"
+  ),
+
   title: {
     default: "OJAS — Ayurveda & Holistic Healing | Mangalore",
     template: "%s | OJAS Ayurveda & Holistic Healing",
   },
+
   description:
     "Ojas is a centre for Ayurvedic healthcare and holistic healing in Mangalore — traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+
   applicationName: brand.name,
+
   keywords: [
     "Ayurveda Mangalore",
     "Ayurvedic clinic Mangalore",
+    "Ayurvedic healthcare Mangalore",
     "Panchakarma",
     "Ayurvedic consultation",
     "holistic healing",
     "Ojas Ayurveda",
   ],
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     type: "website",
     siteName: "OJAS — Ayurveda & Holistic Healing",
     title: "OJAS — Essence of Life.",
-    description: "Healthcare that looks beyond symptoms. Traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+    description:
+      "Healthcare that looks beyond symptoms. Traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
     locale: "en_IN",
+    url: "/",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "OJAS Ayurveda and Holistic Healing",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "OJAS — Essence of Life.",
+    description:
+      "Traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+    images: ["/og-image.jpg"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
   },
 };
+
 
 export const viewport: Viewport = {
   themeColor: "#183D2B",
