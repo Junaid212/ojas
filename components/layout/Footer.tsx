@@ -9,6 +9,9 @@ const panel = "backdrop-blur-md bg-[linear-gradient(90deg,rgba(63,74,38,0.88)_0%
 const heading = "#4a5a2b";
 const blurb = "Traditional Ayurvedic wisdom meets personalised holistic healthcare.";
 const wa = whatsappLink("Hello Ojas, I would like to book a consultation.");
+/** The same address, broken at its commas so phone lines never split mid-name. */
+const [door, floor, ...rest] = contact.addressOneLine.split(", ");
+const addressRows = [`${door}, ${floor},`, ...rest.map((r, i) => (i === rest.length - 1 ? `${r}.` : `${r},`))];
 const socials = [
   { name: "Instagram", icon: "fi-brands-instagram", href: contact.instagramUrl },
   ...(contact.facebookUrl ? [{ name: "Facebook", icon: "fi-brands-facebook", href: contact.facebookUrl }] : []),
@@ -18,7 +21,7 @@ const socials = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative isolate overflow-hidden bg-[#545A39] px-3 pb-3 pt-20 text-ivory sm:px-6">
+    <footer className="relative isolate overflow-hidden bg-[#545A39] px-3 pb-20 pt-20 text-ivory sm:px-6 lg:pb-3">
       {/* photo + soft green wash */}
       <Image aria-hidden src="/images/cover/thrp-bg.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-[15%_100%] md:object-center" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(120,130,70,0.25),rgba(84,90,57,0.35))]" />
@@ -26,53 +29,57 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1280px] flex-col gap-3">
         <ContactCTA />
 
-        {/* ───────── phones & tablets ───────── */}
-        <div className={`relative overflow-hidden rounded-[1.5rem] px-6 pb-5 pt-8 sm:px-10 lg:hidden ${panel}`}>
-          <div className="grid gap-9 sm:grid-cols-2">
-            <div>
-              <Link href="/" aria-label="OJAS — home" className="inline-block">
-                <Image src={brand.logo.light} alt="OJAS — Ayurveda & Holistic Healing" width={brand.logo.width} height={brand.logo.height} className="h-16 w-auto" />
-              </Link>
-              <p className="font-display mt-3 text-2xl italic text-[#b79c66]">{brand.tagline}</p>
-              <p className="mt-3 max-w-sm text-[14px] lg:text-xs font-light leading-relaxed text-ivory">{blurb}</p>
-              <div className="mt-5 flex items-center gap-5">
-                {socials.map((x) => (
-                  <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.name} className="hover:text-gold"><i className={x.icon} style={{ fontSize: "1rem", display: "block" }} /></a>
-                ))}
-              </div>
+        {/* ───────── phones & tablets: one centred column ───────── */}
+        <div className={`relative overflow-hidden rounded-[1.5rem] px-5 pb-5 pt-8 text-center sm:px-10 lg:hidden ${panel}`}>
+          <div className="mx-auto flex max-w-md flex-col items-center">
+            <Link href="/" aria-label="OJAS — home" className="inline-block">
+              <Image src={brand.logo.light} alt="OJAS — Ayurveda & Holistic Healing" width={brand.logo.width} height={brand.logo.height} className="h-20 w-auto" />
+            </Link>
+            <p className="font-display mt-3 text-[1.7rem] italic leading-tight text-[#f3e3ba]">{brand.tagline}</p>
+            <p className="mt-2 max-w-[18rem] text-[0.92rem] font-light leading-relaxed text-ivory">{blurb}</p>
+            <div className="mt-5 flex items-center justify-center gap-3">
+              {socials.map((x) => (
+                <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.name} className="grid size-11 place-items-center rounded-full border border-ivory/35 bg-ivory/10 hover:text-gold">
+                  {/* the icon-font glyph sits 2px high in its box, so it is nudged down */}
+                  <i className={`${x.icon} translate-y-[2px]`} style={{ fontSize: "1.05rem", display: "block", lineHeight: 1 }} />
+                </a>
+              ))}
             </div>
-            <nav aria-label="Footer">
-              <p className="font-display text-xl text-ivory">Explore</p>
-              <span aria-hidden className="mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
-              <ul className="mt-3">
+
+            <nav aria-label="Footer" className="mt-7 w-full border-t border-ivory/20 pt-6">
+              <p className="font-display text-2xl text-ivory">Explore</p>
+              <span aria-hidden className="mx-auto mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
+              <ul className="mt-4 grid grid-cols-2 gap-2">
                 {navLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="group flex min-h-10 items-center gap-3 text-[0.9rem] text-ivory/90 hover:text-gold">
-                      <span aria-hidden className="size-1.5 rotate-45 bg-gold" />
+                  <li key={l.href} className="last:odd:col-span-2">
+                    <Link href={l.href} className="flex min-h-11 items-center justify-center rounded-xl border border-ivory/25 bg-[#3f4a26]/35 text-[0.9rem] text-ivory hover:text-gold">
                       {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-            <address className="not-italic sm:col-span-2">
-              <p className="font-display text-xl text-ivory">Visit &amp; Contact</p>
-              <span aria-hidden className="mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
-              <div className="mt-4 flex items-start gap-3">
-                <span className="grid size-9 shrink-0 place-items-center  text-ivory"><MapPin className="size-5" aria-hidden /></span>
-                <p className="pt-1 text-[0.88rem] leading-relaxed text-ivory/95">{contact.addressOneLine}.</p>
+
+            <address className="mt-7 w-full border-t border-ivory/20 pt-6 not-italic">
+              <p className="font-display text-2xl text-ivory">Visit &amp; Contact</p>
+              <span aria-hidden className="mx-auto mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
+              <div className="mt-4 rounded-2xl border border-ivory/25 bg-[#3f4a26]/35 px-3 py-4">
+                <MapPin className="mx-auto size-5 text-[#f3e3ba]" aria-hidden />
+                <p className="mt-2 text-[0.9rem] leading-relaxed text-ivory">
+                  {addressRows.map((row) => (
+                    <span key={row} className="block">{row}</span>
+                  ))}
+                </p>
               </div>
-              <a href={contact.phoneHref} className="mt-3 flex items-center gap-3 text-[0.9rem] hover:text-gold">
-                <span className="grid size-9 shrink-0 place-items-center  text-ivory"><Phone className="size-5" aria-hidden /></span>
+              <a href={contact.phoneHref} className="mt-2 flex min-h-12 items-center justify-center gap-2.5 rounded-2xl bg-ivory text-[0.95rem] font-semibold text-[#3f4a26]">
+                <Phone className="size-4" aria-hidden />
                 {contact.phoneDisplay}
               </a>
             </address>
           </div>
-          <Image aria-hidden src="/logo/ojas-logo.png" alt="" width={932} height={840} className="pointer-events-none mx-auto mt-8 mb-2 w-44" />
-          <div className="mt-6 border-t border-[#3f4a26]/70 pt-4 text-[10px]">
-            <p>© {year} OJAS — Ayurveda &amp; Holistic Healing. All rights reserved.</p>
-            {/* <p className="mt-1 opacity-75">Information on this site is general and does not replace a medical consultation.</p> */}
-          </div>
+          <p className="mt-6 border-t border-ivory/20 pt-4 text-[11px] leading-relaxed text-ivory">
+            © {year} OJAS — Ayurveda &amp; Holistic Healing.<br />All rights reserved. Website by <Link href="https://brightmedia.tech" target="_blank" className="text-brand-green font-bold hover:text-gold">Bright Media</Link>
+          </p>
         </div>
 
         {/* ───────── desktop: exact 864 × 285 canvas, in container-width units (1cqw = 1% of the panel) ───────── */}
@@ -134,7 +141,7 @@ export function Footer() {
           {/* footer line */}
           <span aria-hidden className="absolute bg-[#3f4a26]/70" style={{ left: "4.9cqw", right: "3cqw", top: "28cqw", height: "1px" }} />
           <p className="absolute whitespace-nowrap" style={{ left: "4.9cqw", top: "29.2cqw", fontSize: "1.0cqw", lineHeight: "1.8cqw" }}>
-            © {year} OJAS — Ayurveda &amp; Holistic Healing. All rights reserved.
+            © {year} OJAS — Ayurveda &amp; Holistic Healing. All rights reserved. Website by <Link href="https://brightmedia.tech" target="_blank" className=" hover:text-gold text-brand-green font-bold">Bright Media</Link>
           </p>
         </div>
       </div>

@@ -37,7 +37,7 @@ export function TherapyGlassCards({ therapies }: { therapies: Therapy[] }) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: list,
-          start: `top top+=${headerH + 12}`,
+          start: () => `top top+=${headerH + Math.max(12, (window.innerHeight - headerH - list.offsetHeight) / 2)}`,
           end: () => `+=${(cards.length - 1) * window.innerHeight * 0.65}`,
           pin: true,
           pinSpacing: true,
@@ -117,16 +117,16 @@ export function TherapyGlassCards({ therapies }: { therapies: Therapy[] }) {
                 <span aria-hidden className="font-display absolute bottom-2 right-4 text-lg italic text-ivory/80">{String(i + 1).padStart(2, "0")}</span>
               </Link>
 
-              <div className="flex flex-1 flex-col px-3 pb-2 pt-4 text-center">
-                <h3 className="font-display text-[1.45rem] leading-tight text-ivory">
+              <div className="flex flex-1 flex-col px-3 pb-2 pt-4 text-center max-md:px-1 max-md:pb-0.5 max-md:pt-2.5">
+                <h3 className="font-display text-[1.45rem] leading-tight text-ivory max-md:text-[1.85rem] max-md:font-semibold">
                   <Link href={`/services/${t.slug}`} className="hover:text-gold">{t.name}</Link>
                 </h3>
-                <p className="mt-1.5 line-clamp-1 text-[0.85rem] leading-snug text-ivory/75">{t.procedure}</p>
-                <div className="mt-3 flex items-center justify-center gap-5 text-[0.82rem] text-ivory/85">
+                <p className="mt-1.5 line-clamp-1 text-[0.85rem] leading-snug text-ivory/75 max-md:mt-1 max-md:line-clamp-2 max-md:min-h-[2.75em] max-md:text-[1rem] max-md:text-ivory/90">{t.procedure}</p>
+                <div className="mt-3 flex items-center justify-center gap-5 text-[0.82rem] text-ivory/85 max-md:mt-2 max-md:text-[1.08rem] max-md:font-bold max-md:text-ivory">
                   <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-gold" aria-hidden />{t.durationLabel}</span>
                   <span className="inline-flex items-center gap-1"><IndianRupee className="size-4 text-gold" aria-hidden />{t.priceLabel.replace("₹", "")}</span>
                 </div>
-                <div className="mt-auto pt-4">
+                <div className="mt-auto pt-4 max-md:pt-2.5">
                   <Link
                     href={`/contact?therapy=${t.slug}`}
                     className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/60 bg-ivory/10 px-6 text-sm font-medium text-ivory transition-colors hover:bg-gold hover:text-forest-deep"

@@ -57,7 +57,7 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         </Section>
       )}
 
-      <FaqSection title="Common questions" faqs={page.faqs} related={page.related} />
+      <FaqSection title="Common questions" faqs={page.faqs} />
     </>
   );
 }

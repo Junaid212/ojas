@@ -9,8 +9,6 @@ import { ClinicalIcon } from "@/components/clinical-care/ClinicalIcon";
 import { ConcernsExplorer } from "@/components/home/ConcernsExplorer";
 import { Button } from "@/components/ui/Button";
 import { clinicalServices, assessmentFactors } from "@/data/clinicalCare";
-import { landingPages } from "@/data/landingPages";
-import { RelatedLinks } from "@/components/seo/FaqSection";
 
 export const metadata: Metadata = pageMetadata({
   title: "Ayurvedic Clinical Care & Diet Programs, Mangalore",
@@ -115,7 +113,6 @@ export default function ClinicalCarePage() {
           <div className="mt-12">
             <ConcernsExplorer />
           </div>
-          <RelatedLinks links={landingPages.filter((p) => p.slug !== "panchakarma").map((p) => ({ href: p.path, label: p.eyebrow }))} />
         </Container>
       </Section>
 

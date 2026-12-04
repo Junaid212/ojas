@@ -1,14 +1,13 @@
-import Link from "next/link";
 import { Container, Section } from "@/components/ui/Section";
 import { JsonLd } from "./JsonLd";
 import { faqJsonLd, type Faq } from "@/lib/seo";
 
-/** Visible FAQs (with matching FAQPage data) followed by descriptive links to related pages. */
-export function FaqSection({ title, faqs, related }: { title: string; faqs: Faq[]; related: { href: string; label: string }[] }) {
+/** Visible FAQs with matching FAQPage data. */
+export function FaqSection({ title, faqs }: { title: string; faqs: Faq[] }) {
   return (
     <Section tone="ivory" aria-labelledby="faq-title">
       <JsonLd data={faqJsonLd(faqs)} />
-      <Container className="max-w-4xl">
+      <Container className="max-w-4xl display-none">
         <h2 id="faq-title" className="font-display text-4xl text-forest">{title}</h2>
         <div className="mt-8">
           {faqs.map((f) => (
@@ -18,22 +17,7 @@ export function FaqSection({ title, faqs, related }: { title: string; faqs: Faq[
             </div>
           ))}
         </div>
-        <RelatedLinks links={related} />
       </Container>
     </Section>
-  );
-}
-
-export function RelatedLinks({ links }: { links: { href: string; label: string }[] }) {
-  return (
-    <ul className="mt-8 flex flex-wrap gap-3">
-      {links.map((l) => (
-        <li key={l.href}>
-          <Link href={l.href} className="inline-flex min-h-11 items-center rounded-full border border-forest/25 px-5 text-sm font-medium text-forest transition-colors hover:bg-forest hover:text-ivory">
-            {l.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

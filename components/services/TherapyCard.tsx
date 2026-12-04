@@ -105,7 +105,7 @@ export function TherapyCard({ therapy, index = 0, compact = false, minimal = fal
           <div className="mt-4 flex items-center justify-between gap-3">
             <Link
               href={`/contact?therapy=${therapy.slug}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-ivory transition-colors hover:bg-botanical"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-green px-5 text-sm font-medium text-ivory transition-colors hover:bg-botanical"
             >
               <span>Enquire<span className="sr-only"> about {therapy.name}</span></span>
               <ArrowUpRight className="size-4" aria-hidden />

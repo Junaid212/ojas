@@ -81,7 +81,7 @@ export function ContactForm() {
         {sent ? (
           <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="py-6 text-center" role="status">
             <CheckCircle2 className="mx-auto size-12 text-botanical" aria-hidden />
-            <h3 className="font-display mt-4 text-3xl text-forest">Thank you, {values.name.trim().split(" ")[0]}.</h3>
+            <h3 className="mt-4 text-2xl font-semibold text-forest">Thank you, {values.name.trim().split(" ")[0]}.</h3>
             <p className="mx-auto mt-3 max-w-md text-earth/80">
               Your enquiry has been prepared in WhatsApp for the Ojas team. If it did not open, use the button below to send it.
             </p>
@@ -94,7 +94,7 @@ export function ContactForm() {
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={onSubmit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5" aria-label="Consultation enquiry form">
-            <h2 className="font-display text-3xl text-forest sm:text-4xl">Consultation enquiry</h2>
+            <h2 className="text-2xl font-semibold text-forest sm:text-3xl">Consultation enquiry</h2>
             <p className="-mt-2 text-earth/75">Tell us a little about what brings you to Ojas. We will get back to you to arrange a consultation.</p>
 
             <div>
@@ -123,7 +123,7 @@ export function ContactForm() {
             </div>
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <Button type="submit" variant="forest" className="w-full sm:w-auto">Send enquiry on WhatsApp</Button>
+              <Button type="submit" variant="brand-green" className="w-full sm:w-auto">Send enquiry on WhatsApp</Button>
               {/* <p className="text-xs text-earth/60">Your enquiry opens in WhatsApp, ready to send to Ojas.</p> */}
             </div>
           </motion.form>

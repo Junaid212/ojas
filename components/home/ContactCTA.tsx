@@ -19,14 +19,14 @@ export function ContactCTA() {
   return (
     <>
       {/* phones & tablets: stacked */}
-      <section aria-labelledby="cta-title" className={`flex flex-col gap-5 rounded-[1.5rem] px-6 py-7 sm:px-10 lg:hidden ${glass}`}>
+      <section aria-labelledby="cta-title" className={`flex flex-col items-center gap-5 rounded-[1.5rem] px-6 py-7 text-center sm:px-10 lg:hidden ${glass}`}>
         <div className="max-w-xl">
-          <p className="text-sm text-gold/90">Book a consultation</p>
+          <p className="text-sm text-[#f3e3ba]">Book a consultation</p>
           <h2 id="cta-title" className="font-display mt-1 text-3xl leading-tight text-ivory sm:text-4xl">{title}</h2>
           <p className="mt-2 text-[0.95rem] font-light leading-relaxed text-ivory/90">{text}</p>
         </div>
         <div>
-          <Button href="/contact" variant="forest" arrow={false}>Book a Consultation</Button>
+          <Button href="/contact" variant="brand-green" arrow={false}>Book a Consultation</Button>
         </div>
       </section>
 

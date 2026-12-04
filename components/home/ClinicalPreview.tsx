@@ -25,7 +25,7 @@ export function ClinicalPreview() {
             className="mt-10 aspect-[4/3] w-full"
           />
           <div className="mt-8">
-            <Button href="/clinical-care" variant="forest">Explore Clinical Care</Button>
+            <Button href="/clinical-care" variant="brand-green">Explore Clinical Care</Button>
           </div>
         </div>
 
@@ -36,7 +36,7 @@ export function ClinicalPreview() {
                 href={`/clinical-care#${s.slug}`}
                 className="glass-light group flex h-full flex-col rounded-3xl p-4 transition-all sm:p-7 duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(24,61,43,0.6)]"
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-forest text-gold sm:size-12 sm:rounded-2xl">
+                <span className="grid size-10 place-items-center rounded-xl bg-brand-green text-gold sm:size-12 sm:rounded-2xl">
                   <ClinicalIcon name={s.icon} className="size-5 sm:size-6" />
                 </span>
                 <h3 className="font-display mt-3 min-h-[2.5em] text-[1.15rem] leading-tight text-forest sm:mt-5 sm:min-h-0 sm:text-[1.7rem]">{s.title}</h3>

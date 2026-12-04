@@ -6,7 +6,6 @@ import { ServicesDirectory } from "@/components/services/ServicesDirectory";
 import { disclaimers } from "@/data/siteContent";
 import { therapies } from "@/data/therapies";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { RelatedLinks } from "@/components/seo/FaqSection";
 
 export const metadata: Metadata = pageMetadata({
   title: "Ayurveda & Panchakarma Treatments in Mangalore | OJAS",
@@ -39,13 +38,6 @@ export default function ServicesPage() {
             <strong className="font-semibold text-forest">Please note.</strong> {disclaimers.therapies}
           </div>
           <ServicesDirectory />
-          <RelatedLinks
-            links={[
-              { href: "/services/panchakarma", label: "Panchakarma treatment in Mangalore" },
-              { href: "/services/ayurvedic-consultation", label: "Ayurvedic doctor consultation in Mangalore" },
-              { href: "/contact", label: "Contact our Mangalore clinic" },
-            ]}
-          />
         </Container>
       </Section>
     </>

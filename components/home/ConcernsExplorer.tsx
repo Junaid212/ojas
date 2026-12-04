@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ArrowUpRight } from "lucide-react";
@@ -11,10 +11,62 @@ import { ConcernIcon } from "@/components/ui/ConcernIcon";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
+/** Puzzle tiles: brand colours in a checkerboard (olive / forest against sage / gold tints). */
+const tiles = {
+  dark: [
+    { "--tile": "#545A39", "--ink": "#f5f1e6", "--chip": "rgba(245,241,230,0.14)", "--icon": "#d9c28c" },
+    { "--tile": "#183d2b", "--ink": "#f5f1e6", "--chip": "rgba(245,241,230,0.12)", "--icon": "#d9c28c" },
+  ],
+  light: [
+    { "--tile": "#dfe5cc", "--ink": "#183d2b", "--chip": "#f5f1e6", "--icon": "#545A39" },
+    { "--tile": "#ecdfbf", "--ink": "#183d2b", "--chip": "#f5f1e6", "--icon": "#545A39" },
+  ],
+};
+
+/** Tiles per row: 2 on phones, then 3, 4 and 5 as the screen widens (matches the flex-basis classes on each tile). */
+const breakpoints = [
+  ["(min-width: 1024px)", 5],
+  ["(min-width: 768px)", 4],
+  ["(min-width: 640px)", 3],
+] as const;
+const subscribeColumns = (onChange: () => void) => {
+  const lists = breakpoints.map(([q]) => window.matchMedia(q));
+  lists.forEach((m) => m.addEventListener("change", onChange));
+  return () => lists.forEach((m) => m.removeEventListener("change", onChange));
+};
+const getColumns = () => breakpoints.find(([q]) => window.matchMedia(q).matches)?.[1] ?? 2;
+
+/** Where each tile sits in the grid, and which jigsaw knobs it pushes into its neighbours. */
+function puzzlePiece(i: number, count: number, cols: number) {
+  const row = Math.floor(i / cols);
+  const col = i % cols;
+  const rows = Math.ceil(count / cols);
+  const inRow = row === rows - 1 ? count - row * cols : cols; // a short last row stretches to full width
+  const isDark = (row + col) % 2 === 0;
+  return {
+    colours: (isDark ? tiles.dark : tiles.light)[row % 2] as React.CSSProperties,
+    // dark pieces lock sideways, light pieces lock downwards
+    left: isDark && col > 0,
+    right: isDark && col < inRow - 1,
+    down: !isDark && row < rows - 1,
+    // each piece must paint above the neighbours its knobs reach into
+    z: (rows - row) * 2 + (isDark ? 1 : 0),
+  };
+}
+
+/** A round jigsaw tab with a page-coloured outline; the half lying over its own tile is clipped away. */
+const knob = "pointer-events-none absolute z-10 size-[22px] rounded-full bg-(--tile) shadow-[0_0_0_3px_var(--color-ivory)] sm:size-[26px]";
+const knobSide = {
+  right: "left-[calc(100%-8px)] top-1/2 -translate-y-1/2 [clip-path:inset(-3px_-3px_-3px_8px)] sm:left-[calc(100%-10px)] sm:[clip-path:inset(-3px_-3px_-3px_10px)]",
+  left: "right-[calc(100%-8px)] top-1/2 -translate-y-1/2 [clip-path:inset(-3px_8px_-3px_-3px)] sm:right-[calc(100%-10px)] sm:[clip-path:inset(-3px_10px_-3px_-3px)]",
+  down: "top-[calc(100%-8px)] left-1/2 -translate-x-1/2 [clip-path:inset(8px_-3px_-3px_-3px)] sm:top-[calc(100%-10px)] sm:[clip-path:inset(10px_-3px_-3px_-3px)]",
+};
+
 export function ConcernsExplorer({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [cat, setCat] = useState<string>("all");
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const dark = tone === "dark";
+  const cols = useSyncExternalStore(subscribeColumns, getColumns, () => 2);
 
   const list = useMemo(() => (cat === "all" ? healthConcerns : healthConcerns.filter((c) => c.category === cat)), [cat]);
   const open = openSlug ? healthConcerns.find((c) => c.slug === openSlug) ?? null : null;
@@ -53,41 +105,41 @@ export function ConcernsExplorer({ tone = "light" }: { tone?: "light" | "dark" }
         })}
       </div>
 
-      <motion.ul layout className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="relative isolate mt-8 flex flex-wrap gap-1.5">
         <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((c) => (
-            <motion.li
-              layout
-              key={c.slug}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35 }}
-            >
-              <button
-                onClick={(e) => {
-                  triggerRef.current = e.currentTarget;
-                  setOpenSlug(c.slug);
-                }}
-                className={cn(
-                  "group flex min-h-[5.25rem] w-full items-center gap-4 rounded-2xl p-4 text-left transition-all duration-300 hover:-translate-y-0.5",
-                  dark ? "glass-dark hover:border-gold/50" : "glass-light hover:border-botanical/40 hover:shadow-[0_22px_44px_-22px_rgba(24,61,43,0.5)]",
-                )}
+          {list.map((c, i) => {
+            const piece = puzzlePiece(i, list.length, cols);
+            return (
+              <motion.li
+                layout
+                key={c.slug}
+                style={{ ...piece.colours, zIndex: piece.z }}
+                // the whole piece (tile and knobs) lifts together; `translate` leaves framer-motion's transform alone
+                className="relative min-w-0 grow basis-[calc(50%-3px)] transition-[translate,filter] duration-300 hover:brightness-110 sm:basis-[calc((100%-12px)/3)] md:basis-[calc((100%-18px)/4)] lg:basis-[calc((100%-24px)/5)] lg:hover:-translate-y-1"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35 }}
               >
-                <span
-                  className={cn(
-                    "grid size-12 shrink-0 place-items-center rounded-xl transition-colors",
-                    dark ? "bg-ivory/10 text-gold group-hover:bg-gold group-hover:text-forest-deep" : "bg-forest/8 text-botanical group-hover:bg-forest group-hover:text-ivory",
-                  )}
-                  style={dark ? undefined : { backgroundColor: "rgba(24,61,43,0.07)" }}
+                <button
+                  onClick={(e) => {
+                    triggerRef.current = e.currentTarget;
+                    setOpenSlug(c.slug);
+                  }}
+                  className="group relative flex h-full min-h-[9.25rem] w-full flex-col items-center justify-center gap-2.5 rounded-[1.1rem] bg-(--tile) px-3.5 py-5 text-center active:brightness-95 sm:min-h-[10.5rem] sm:gap-3 sm:rounded-[1.35rem] sm:px-5 sm:py-6"
                 >
-                  <ConcernIcon name={c.icon} className="size-6" />
-                </span>
-                <span className={cn("flex-1 text-[0.98rem] font-medium leading-snug", dark ? "text-ivory" : "text-forest")}>{c.label}</span>
-                <ArrowUpRight className={cn("size-4 shrink-0 opacity-0 transition-all group-hover:opacity-100", dark ? "text-gold" : "text-botanical")} aria-hidden />
-              </button>
-            </motion.li>
-          ))}
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-(--chip) text-(--icon) transition-transform duration-300 group-hover:scale-110 sm:size-13">
+                    <ConcernIcon name={c.icon} className="size-6" />
+                  </span>
+                  <span className="text-[0.84rem] font-medium leading-snug text-(--ink) sm:text-[0.93rem]">{c.label}</span>
+                  <ArrowUpRight className="absolute right-3.5 top-3.5 size-4 text-(--icon) opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                </button>
+                {piece.left && <span aria-hidden className={cn(knob, knobSide.left)} />}
+                {piece.right && <span aria-hidden className={cn(knob, knobSide.right)} />}
+                {piece.down && <span aria-hidden className={cn(knob, knobSide.down)} />}
+              </motion.li>
+            );
+          })}
         </AnimatePresence>
       </motion.ul>
 

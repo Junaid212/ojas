@@ -138,7 +138,7 @@ export default async function TherapyPage({ params }: { params: Promise<{ slug: 
         </Container>
       </Section>
 
-      {extra && <FaqSection title={`${t.name}: common questions`} faqs={extra.faqs} related={extra.related} />}
+      {extra && <FaqSection title={`${t.name}: common questions`} faqs={extra.faqs} />}
 
       {related.length > 0 && (
         <Section tone="cream" aria-labelledby="related-title">

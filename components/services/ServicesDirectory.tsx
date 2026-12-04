@@ -36,7 +36,7 @@ export function ServicesDirectory() {
                 )}
               >
                 {active && (
-                  <motion.span layoutId="svc-chip" className="absolute inset-0 rounded-full bg-forest" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  <motion.span layoutId="svc-chip" className="absolute inset-0 rounded-full bg-brand-green" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                 )}
                 <span className="relative z-10">{c.title}</span>
               </button>

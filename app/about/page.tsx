@@ -22,7 +22,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About our Ayurveda centre in Mangalore"
         crumbs={[{ name: "About", path: "/about" }]}
-        title="A centre for Ayurvedic healthcare and holistic healing"
+        title="Rooted in Ayurveda, Committed to Holistic Healing"
         // text="Where traditional Ayurvedic wisdom meets thoughtful, personalised healthcare — and people come to understand their health, address their concerns and work towards long-term well-being."
       />
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <Section aria-labelledby="intro-title">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Introduction" title="Essence of Life." id="intro-title" />
+            <SectionHeading eyebrow="Introduction" title="A Holistic Approach to Better Health" id="intro-title" />
             <Reveal stagger={0.12} className="mt-8 space-y-0 text-lg leading-relaxed text-earth/85">
               <p>{brand.positioning}</p>
               <p>{brandMessage}</p>
