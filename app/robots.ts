@@ -1,14 +1,9 @@
-
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://ojas-nu.vercel.app";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

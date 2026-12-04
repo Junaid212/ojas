@@ -21,7 +21,7 @@ export function Logo({
       alt="OJAS — Ayurveda & Holistic Healing"
       width={brand.logo.width}
       height={brand.logo.height}
-      priority={priority}
+      preload={priority}
       className={cn("h-12 w-auto", className)}
     />
   );

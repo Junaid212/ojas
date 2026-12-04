@@ -42,7 +42,7 @@ export function ClinicalPreview() {
                 <h3 className="font-display mt-3 min-h-[2.5em] text-[1.15rem] leading-tight text-forest sm:mt-5 sm:min-h-0 sm:text-[1.7rem]">{s.title}</h3>
                 {i === 0 && <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-earth/80">{s.summary}</p>}
                 <span className="mt-auto flex items-center gap-2 pt-3 text-xs font-medium text-botanical sm:pt-5 sm:text-sm">
-                  Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <span>Learn more<span className="sr-only"> about {s.title}</span></span> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
             </li>

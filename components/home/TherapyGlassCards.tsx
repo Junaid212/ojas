@@ -131,7 +131,7 @@ export function TherapyGlassCards({ therapies }: { therapies: Therapy[] }) {
                     href={`/contact?therapy=${t.slug}`}
                     className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/60 bg-ivory/10 px-6 text-sm font-medium text-ivory transition-colors hover:bg-gold hover:text-forest-deep"
                   >
-                    Enquire <ArrowUpRight className="size-4" aria-hidden />
+                    <span>Enquire<span className="sr-only"> about {t.name}</span></span> <ArrowUpRight className="size-4" aria-hidden />
                   </Link>
                 </div>
               </div>

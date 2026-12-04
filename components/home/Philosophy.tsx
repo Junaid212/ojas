@@ -71,7 +71,7 @@ export function Philosophy() {
           <Badge className="absolute left-1/2 top-0 z-[2] size-11 -translate-x-1/2 -translate-y-1/2" markClass="h-6" />
           <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#545A39] px-5 pb-5 pt-7 text-center sm:gap-5">
             <Image aria-hidden src="/leaves/leaf-bay.svg" alt="" width={100} height={214} unoptimized className="hidden h-9 w-auto -rotate-90 opacity-70 sm:block" />
-            <p className="text-[0.95rem] leading-relaxed text-earth">"{philosophy.paragraphs[2]}"</p>
+            <p className="text-[0.95rem] leading-relaxed text-earth">&quot;{philosophy.paragraphs[2]}&quot;</p>
             <Image aria-hidden src="/leaves/leaf-bay.svg" alt="" width={100} height={214} unoptimized className="hidden h-9 w-auto rotate-90 opacity-70 sm:block" />
           </div>
         </div>

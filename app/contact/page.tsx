@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { MapPin, Phone, MessageCircle, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
@@ -7,12 +8,11 @@ import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { contact, mapEmbedUrl, mapLinkUrl, whatsappLink } from "@/data/brand";
 
-export const metadata: Metadata = {
-  title: "Contact & Book a Consultation",
-  description:
-    "Book a consultation at Ojas — Ayurveda & Holistic Healing, Kankanady Gate Building, Kankanady Bypass Road, Mangalore. Call +91 9740656699, WhatsApp or send an enquiry.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact OJAS Ayurveda Clinic in Mangalore",
+  description: "Book a consultation at OJAS Ayurveda clinic, Kankanady Bypass Road, Mangalore. Call +91 9740656699, message on WhatsApp or send an enquiry.",
+  path: "/contact",
+});
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -25,21 +25,6 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 export default function ContactPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    name: "OJAS — Ayurveda & Holistic Healing",
-    telephone: contact.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "#7/21, 3rd Floor, Kankanady Gate Building, Kankanady Bypass Road",
-      addressLocality: "Mangalore",
-      postalCode: "575002",
-      addressCountry: "IN",
-    },
-    sameAs: [contact.instagramUrl],
-  };
-
   const cards = [
     { icon: Phone, label: "Call us", value: contact.phoneDisplay, href: contact.phoneHref },
     { icon: MessageCircle, label: "WhatsApp", value: "Message the clinic", href: whatsappLink("Hello Ojas, I would like to book a consultation."), external: true },
@@ -48,9 +33,9 @@ export default function ContactPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
-        eyebrow="Contact"
+        eyebrow="Contact our Ayurveda clinic in Mangalore"
+        crumbs={[{ name: "Contact", path: "/contact" }]}
         title="Book a consultation"
         text="Understand your health, talk through your concerns and learn which care is appropriate for you."
       />

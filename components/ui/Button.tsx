@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
 
 interface Props {
   href?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   type?: "button" | "submit";
   variant?: Variant;
   arrow?: boolean;
@@ -60,11 +60,11 @@ export function Button({
     return (
       <motion.span className="inline-block" {...motionProps}>
         {isExternal ? (
-          <a href={href} className={cls} aria-label={ariaLabel} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          <a href={href} onClick={onClick} className={cls} aria-label={ariaLabel} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
             {inner}
           </a>
         ) : (
-          <Link href={href} className={cls} aria-label={ariaLabel}>
+          <Link href={href} onClick={onClick} className={cls} aria-label={ariaLabel}>
             {inner}
           </Link>
         )}

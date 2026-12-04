@@ -1,6 +1,6 @@
 /** Client-approved copy. Edit here; pages are data-driven. */
 export const hero = {
-  eyebrow: "Ayurveda & Holistic Healing",
+  eyebrow: "Ayurveda Clinic in Mangalore",
   headline: "ESSENCE OF LIFE.",
   supporting: "Healthcare that looks beyond symptoms.",
   description:

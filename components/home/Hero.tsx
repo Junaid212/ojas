@@ -34,19 +34,21 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-4 px-5 pb-12 pt-[calc(var(--header-h)+0.5rem)] sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-12 lg:pb-8">
         <div data-hero-copy className="relative z-[4] mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-          <p data-hero-reveal style={{ opacity: 0 }} className="eyebrow mb-5 flex items-center justify-center gap-3 text-gold lg:mb-6 lg:justify-start">
-            <span aria-hidden className="h-px w-10 bg-gold/70" />
-            {hero.eyebrow}
-          </p>
-          <h1
-            id="hero-title"
-            data-hero-reveal
-            style={{ opacity: 0 }}
-            className="font-display text-[clamp(3.1rem,9vw,7.6rem)] font-semibold uppercase leading-[0.9] tracking-[0.01em] text-ivory"
-          >
-            Essence
-            <br />
-            of Life.
+          {/* the small line and the headline together form the page's H1 */}
+          <h1 id="hero-title">
+            <span data-hero-reveal style={{ opacity: 0 }} className="eyebrow mb-5 flex items-center justify-center gap-3 text-gold lg:mb-6 lg:justify-start">
+              <span aria-hidden className="h-px w-10 shrink-0 bg-gold/70" />
+              {hero.eyebrow}
+            </span>{" "}
+            <span
+              data-hero-reveal
+              style={{ opacity: 0 }}
+              className="font-display block text-[clamp(3.1rem,9vw,7.6rem)] font-semibold uppercase leading-[0.9] tracking-[0.01em] text-ivory"
+            >
+              Essence
+              <br />
+              of Life.
+            </span>
           </h1>
           <p
             data-hero-reveal

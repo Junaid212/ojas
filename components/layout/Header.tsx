@@ -6,10 +6,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
-import { navLinks, brand, contact } from "@/data/brand";
+import { navLinks, brand, contact, whatsappLink } from "@/data/brand";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useBooking } from "./BookingModal";
+
+const bookingHref = whatsappLink("Hello Ojas, I would like to book a consultation.");
 
 export function Header() {
   const pathname = usePathname();
@@ -29,6 +31,13 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // a real WhatsApp link that opens the booking popup instead; ctrl/cmd-click still follows the link
+  const book = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openBooking();
+  };
 
   // lock body scroll + Escape to close while drawer is open
   useEffect(() => {
@@ -67,7 +76,7 @@ export function Header() {
               alt="OJAS — Ayurveda & Holistic Healing"
               width={brand.logo.width}
               height={brand.logo.height}
-              priority
+              preload
               className={cn("w-auto transition-all duration-500", scrolled ? "h-[3.4rem]" : "h-16 sm:h-[4.6rem]")}
             />
           </Link>
@@ -100,7 +109,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <div className="hidden lg:block">
-              <Button onClick={openBooking} variant={light ? "gold" : "brand-green"} className="min-h-11 px-6 py-2.5 text-sm">
+              <Button href={bookingHref} external onClick={book} variant={light ? "gold" : "brand-green"} className="min-h-11 px-6 py-2.5 text-sm">
                 Book a Consultation
               </Button>
             </div>
@@ -182,7 +191,7 @@ export function Header() {
                 ))}
               </nav>
               <div className="mt-auto space-y-5">
-                <Button onClick={() => { setOpen(false); openBooking(); }} variant="gold" className="w-full">
+                <Button href={bookingHref} external onClick={(e) => { setOpen(false); book(e); }} variant="gold" className="w-full">
                   Book a Consultation
                 </Button>
                 <a href={contact.phoneHref} className="flex min-h-12 items-center justify-center gap-2 text-ivory/80">

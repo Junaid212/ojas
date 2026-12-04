@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Section } from "@/components/ui/Section";
@@ -9,18 +10,18 @@ import { brand } from "@/data/brand";
 import { whatIsOjas, philosophy, personalisedCare, holisticApproach, brandMessage, quote } from "@/data/siteContent";
 import { ApproachSteps } from "@/components/home/ApproachSteps";
 
-export const metadata: Metadata = {
-  title: "About Ojas",
-  description:
-    "Ojas represents the essence of all bodily tissues in Ayurveda — vitality, strength, resilience and well-being. Learn about the Ojas philosophy: healthcare that looks beyond symptoms.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About OJAS | Holistic Healing Centre in Mangalore",
+  description: "About OJAS, a holistic healing and Ayurveda centre in Mangalore: our meaning, philosophy and personalised approach that looks beyond symptoms.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Ojas"
+        eyebrow="About our Ayurveda centre in Mangalore"
+        crumbs={[{ name: "About", path: "/about" }]}
         title="A centre for Ayurvedic healthcare and holistic healing"
         // text="Where traditional Ayurvedic wisdom meets thoughtful, personalised healthcare — and people come to understand their health, address their concerns and work towards long-term well-being."
       />
@@ -35,7 +36,7 @@ export default function AboutPage() {
               <p>{brandMessage}</p>
             </Reveal>
           </div>
-          <ImageReveal src="/images/clinical-apothecary.jpg" alt="Brass mortar and pestle with medicinal leaves, herbs, oils and glass cups" className="aspect-[5/4] w-full" priority />
+          <ImageReveal src="/images/clinical-apothecary.jpg" alt="Brass mortar and pestle with medicinal leaves, herbs and oils used in Ayurveda, OJAS Mangalore" className="aspect-[5/4] w-full" priority />
         </Container>
       </Section>
 

@@ -97,6 +97,10 @@ const mobile: Cfg = {
 function Poster({ c, className, id, variant }: { c: Cfg; className: string; id: string; variant: "sm" | "lg" }) {
   const u = (px: number) => `${((px / c.w) * 100).toFixed(3)}cqw`;
   const s = c.step;
+  // both posters are in the page; only the phone one uses real heading tags, so search engines see each heading once
+  const H2 = variant === "sm" ? "h2" : "p";
+  const H3 = variant === "sm" ? "h3" : "p";
+  const heading = (level: number) => (variant === "sm" ? {} : { role: "heading", "aria-level": level });
   return (
     <div data-poster={variant} className={className} style={{ aspectRatio: `${c.w} / ${c.h}`, containerType: "inline-size", ["--ar" as string]: c.w / c.h }}>
       {/* big herb image (behind the text) */}
@@ -110,11 +114,11 @@ function Poster({ c, className, id, variant }: { c: Cfg; className: string; id: 
       <span data-a="rail" aria-hidden className="absolute bottom-0" style={{ left: u(c.vLine2.x), top: u(c.vLine2.top), width: 1, background: rule }} />
 
       {/* heading + subtitle */}
-      <h2 data-a="heading" id={id} className="font-display absolute whitespace-nowrap font-medium" style={{ left: u(c.heading.x), top: u(c.heading.top), fontSize: u(c.heading.fs), lineHeight: u(c.heading.lh), color: olive }}>
+      <H2 {...heading(2)} data-a="heading" id={id} className="font-display absolute whitespace-nowrap font-medium" style={{ left: u(c.heading.x), top: u(c.heading.top), fontSize: u(c.heading.fs), lineHeight: u(c.heading.lh), color: olive }}>
         Personalised Care,
         <br />
         Individual Needs.
-      </h2>
+      </H2>
       <p data-a="sub" className="absolute whitespace-nowrap text-[#1b1b1b]" style={{ left: u(c.sub.x), top: u(c.sub.top), fontSize: u(c.sub.fs), lineHeight: 1.3 }}>
         Personalised Ayurvedic Care for Holistic Healing.
       </p>
@@ -128,7 +132,7 @@ function Poster({ c, className, id, variant }: { c: Cfg; className: string; id: 
             <li key={n} data-a="step">
               <Icon aria-hidden className="absolute" strokeWidth={1.1} style={{ left: u(p.x), top: u(p.y), width: u(s.icon), height: u(s.icon), color: gold }} />
               <span className="font-display absolute" style={{ left: u(p.x), top: u(p.y + s.numDy), fontSize: u(s.numFs), lineHeight: 1.2, color: gold }}>{n}</span>
-              <h3 className="font-display absolute font-medium" style={{ left: u(p.x), top: u(p.y + s.titleDy), fontSize: u(s.titleFs), lineHeight: 1.2, color: olive }}>{title}</h3>
+              <H3 {...heading(3)} className="font-display absolute font-medium" style={{ left: u(p.x), top: u(p.y + s.titleDy), fontSize: u(s.titleFs), lineHeight: 1.2, color: olive }}>{title}</H3>
               <p className="absolute text-[#2a2a2a]" style={{ left: u(p.x), top: u(p.y + s.textDy), width: u(s.textW), fontSize: u(s.textFs), lineHeight: u(s.textLh) }}>{text}</p>
             </li>
           );

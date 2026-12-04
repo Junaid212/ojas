@@ -58,7 +58,7 @@ export function ImageReveal({
   return (
     <div ref={frame} className={cn("relative overflow-hidden", rounded, className)}>
       <div ref={inner} className="absolute -inset-[6%]">
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" />
       </div>
     </div>
   );

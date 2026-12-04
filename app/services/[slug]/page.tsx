@@ -11,6 +11,16 @@ import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { TherapyCard } from "@/components/services/TherapyCard";
 import { formatINR } from "@/lib/utils";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
+import { therapyExtras } from "@/data/therapyExtras";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+
+const eyebrows = {
+  "Ayurvedic therapies": "Ayurvedic therapy",
+  "Other therapies": "Supportive therapy",
+  "Treatment combinations": "Therapy combination",
+} as const;
 
 export function generateStaticParams() {
   return therapies.map((t) => ({ slug: t.slug }));
@@ -20,12 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = getTherapy(slug);
   if (!t) return {};
-  return {
-    title: t.name,
-    description: `${t.name} at Ojas, Mangalore — ${t.procedure} ${t.durationLabel}, ${t.priceLabel}.`.slice(0, 200),
-    alternates: { canonical: `/services/${t.slug}` },
-    openGraph: { images: [{ url: t.image }] },
-  };
+  const facts = t.options.length ? ` ${t.durationLabel}, ${t.priceLabel}.` : "";
+  return pageMetadata({
+    title: `${t.name} in Mangalore | OJAS Ayurveda`,
+    description: `${t.name} at OJAS Ayurveda clinic, Mangalore.${facts} Advised after an individual consultation.`,
+    path: `/services/${t.slug}`,
+    image: t.image,
+  });
 }
 
 export default async function TherapyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,11 +44,25 @@ export default async function TherapyPage({ params }: { params: Promise<{ slug: 
   const t = getTherapy(slug);
   if (!t) notFound();
   const cat = therapyCategories.find((c) => c.id === t.category);
+  const extra = therapyExtras[t.slug];
   const related = therapies.filter((x) => x.category === t.category && x.slug !== t.slug).slice(0, 3);
 
   return (
     <>
-      <PageHero eyebrow={cat?.group ?? "Therapy"} title={t.name} text={cat?.title}>
+      <JsonLd
+        data={serviceJsonLd({
+          name: t.name,
+          description: t.procedure,
+          path: `/services/${t.slug}`,
+          prices: t.options,
+        })}
+      />
+      <PageHero
+        eyebrow={`${eyebrows[cat?.group ?? "Ayurvedic therapies"]} in Mangalore`}
+        title={t.name}
+        text={cat?.title}
+        crumbs={[{ name: "Services", path: "/services" }, { name: t.name, path: `/services/${t.slug}` }]}
+      >
         <Link href="/services" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ivory/80 hover:text-gold">
           <ArrowLeft className="size-4" aria-hidden /> All therapies
         </Link>
@@ -46,7 +71,7 @@ export default async function TherapyPage({ params }: { params: Promise<{ slug: 
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <ImageReveal src={t.image} alt={t.imageAlt} className="aspect-[4/5] w-full" priority sizes="(min-width: 1024px) 45vw, 92vw" />
+            <ImageReveal src={t.image} alt={`${t.imageAlt}, OJAS Mangalore`} className="aspect-[4/5] w-full" priority sizes="(min-width: 1024px) 45vw, 92vw" />
           </div>
 
           <div>
@@ -67,7 +92,7 @@ export default async function TherapyPage({ params }: { params: Promise<{ slug: 
               </div>
               {t.indications && (
                 <div>
-                  <h2 className="eyebrow text-gold">Traditionally indicated in</h2>
+                  <h2 className="eyebrow text-gold">Traditionally used as supportive care in</h2>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {t.indications.map((i) => (
                       <li key={i} className="rounded-full bg-forest/[0.07] px-3.5 py-1.5 text-sm font-medium text-forest">{i}</li>
@@ -112,6 +137,8 @@ export default async function TherapyPage({ params }: { params: Promise<{ slug: 
           </div>
         </Container>
       </Section>
+
+      {extra && <FaqSection title={`${t.name}: common questions`} faqs={extra.faqs} related={extra.related} />}
 
       {related.length > 0 && (
         <Section tone="cream" aria-labelledby="related-title">

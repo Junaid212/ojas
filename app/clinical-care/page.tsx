@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,19 +9,21 @@ import { ClinicalIcon } from "@/components/clinical-care/ClinicalIcon";
 import { ConcernsExplorer } from "@/components/home/ConcernsExplorer";
 import { Button } from "@/components/ui/Button";
 import { clinicalServices, assessmentFactors } from "@/data/clinicalCare";
+import { landingPages } from "@/data/landingPages";
+import { RelatedLinks } from "@/components/seo/FaqSection";
 
-export const metadata: Metadata = {
-  title: "Clinical Care",
-  description:
-    "Clinical care at Ojas: doctor consultation, personalised diet program, lifestyle recommendations, immunity boost program, detox program and weight loss management — built on individual assessment.",
-  alternates: { canonical: "/clinical-care" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Ayurvedic Clinical Care & Diet Programs, Mangalore",
+  description: "Clinical care at OJAS, Mangalore: Ayurvedic consultation, diet and lifestyle guidance, immunity, detox and weight management programmes.",
+  path: "/clinical-care",
+});
 
 export default function ClinicalCarePage() {
   return (
     <>
       <PageHero
-        eyebrow="Clinical care"
+        eyebrow="Ayurvedic clinical care in Mangalore"
+        crumbs={[{ name: "Clinical Care", path: "/clinical-care" }]}
         title="Healthcare that looks beyond symptoms"
         // text="Care at Ojas begins with understanding the person as a whole — then recommending what is appropriate, and guiding you towards a healthier way of living."
       >
@@ -112,6 +115,7 @@ export default function ClinicalCarePage() {
           <div className="mt-12">
             <ConcernsExplorer />
           </div>
+          <RelatedLinks links={landingPages.filter((p) => p.slug !== "panchakarma").map((p) => ({ href: p.path, label: p.eyebrow }))} />
         </Container>
       </Section>
 

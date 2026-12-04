@@ -7,6 +7,9 @@ import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { BookingProvider } from "@/components/layout/BookingModal";
 import { brand } from "@/data/brand";
+import { business } from "@/data/business";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { clinicJsonLd, OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -23,71 +26,49 @@ const dmSans = DM_Sans({
 });
 
 
+// Canonical, openGraph.url and per-page titles live in each page (see lib/seo.ts), so nothing here is wrongly inherited.
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      "http://localhost:3000"
-  ),
+  metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "OJAS — Ayurveda & Holistic Healing | Mangalore",
-    template: "%s | OJAS Ayurveda & Holistic Healing",
+    default: "Ayurveda Clinic in Mangalore | OJAS Holistic Healing",
+    template: "%s | OJAS Ayurveda",
   },
 
   description:
-    "Ojas is a centre for Ayurvedic healthcare and holistic healing in Mangalore — traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+    "OJAS is an Ayurveda and holistic healing centre in Mangalore, bringing traditional Ayurvedic wisdom to thoughtful, personalised healthcare.",
 
   applicationName: brand.name,
 
   keywords: [
     "Ayurveda Mangalore",
-    "Ayurvedic clinic Mangalore",
+    "Ayurvedic clinic in Mangalore",
     "Ayurvedic healthcare Mangalore",
     "Panchakarma",
     "Ayurvedic consultation",
     "holistic healing",
     "Ojas Ayurveda",
+    "Ayurveda treatment in Mangalore",
+    "Ayurveda doctor in Mangalore",
+    "Ayurvedic centre in Mangalore"
   ],
-
-  alternates: {
-    canonical: "/",
-  },
 
   openGraph: {
     type: "website",
-    siteName: "OJAS — Ayurveda & Holistic Healing",
-    title: "OJAS — Essence of Life.",
-    description:
-      "Healthcare that looks beyond symptoms. Traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
+    siteName: business.name,
     locale: "en_IN",
-    url: "/",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "OJAS Ayurveda and Holistic Healing",
-      },
-    ],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "OJAS Ayurveda and Holistic Healing, Mangalore" }],
   },
 
-  twitter: {
-    card: "summary_large_image",
-    title: "OJAS — Essence of Life.",
-    description:
-      "Traditional Ayurvedic wisdom meets thoughtful, personalised healthcare.",
-    images: ["/og-image.jpg"],
-  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+
+  ...(business.googleSiteVerification && { verification: { google: business.googleSiteVerification } }),
 };
 
 
@@ -99,7 +80,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${dmSans.variable} antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${cormorant.variable} ${dmSans.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
@@ -107,14 +88,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <JsonLd data={clinicJsonLd()} />
         <MotionProvider>
           <BookingProvider>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppFloat />
+            <Header />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppFloat />
           </BookingProvider>
         </MotionProvider>
       </body>

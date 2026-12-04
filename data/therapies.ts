@@ -2,8 +2,8 @@
  * Therapy directory — content taken from Ojas Brochure.pdf (names, procedures, listed benefits,
  * durations and prices are preserved). Photographs are the brochure's own treatment photographs.
  *
- * Wording note: where the brochure says a therapy is "effective in treating" something, the site says
- * "traditionally indicated in" so that no cure or outcome is promised.
+ * Wording note: benefits are reworded from the brochure ("traditionally used to support…") so that no cure or
+ * outcome is promised. TODO (doctor review): check every `benefits` and `indications` entry.
  */
 
 export type TherapyCategoryId =
@@ -92,7 +92,7 @@ export const therapies: Therapy[] = [
     name: "Shiro Abhyangam",
     category: "head-senses",
     procedure: "A traditional Indian head and neck massage with Ayurveda oils.",
-    benefits: "Reduces stress & anxiety.",
+    benefits: "Traditionally used to support relaxation and ease stress.",
     indications: ["Sleep disturbance", "Migraine headaches", "Hair problems", "Neurological conditions", "Scalp problems"],
     options: [{ duration: "20 mins", price: 400 }],
     durationLabel: "20 mins",
@@ -107,7 +107,7 @@ export const therapies: Therapy[] = [
     procedure:
       "This unique therapy of Kerala, in which a steady stream of lukewarm medicated oil flows on the forehead in a specific pattern.",
     benefits:
-      "The dripping process of Shirodhara has special effects on the nervous system & neuro-endocrinal physiology.",
+      "The steady flow of oil in Shirodhara is traditionally used to support relaxation and a calm mind.",
     indications: ["Stress & anxiety", "Sleep disturbance", "Migraine", "Hair problems", "Neurological problems", "Skin diseases"],
     options: [
       { duration: "30 mins", price: 800 },
@@ -115,7 +115,7 @@ export const therapies: Therapy[] = [
     ],
     durationLabel: "30/45 mins",
     priceLabel: "₹800 / ₹1000",
-    image: img("shirodara"),
+    image: img("shirodahara-2"),
     imageAlt: "Shirodhara — a steady stream of lukewarm medicated oil on the forehead",
   },
   {
@@ -125,7 +125,7 @@ export const therapies: Therapy[] = [
     procedure:
       "Gently pouring a continuous, thin stream of warm, medicated herbal liquid over the patient's closed eye region from a specific height for a set duration.",
     benefits:
-      "Helps soothe eye fatigue, relieve irritation, reduce redness, and manage inflammatory discharge from minor conditions like allergic conjunctivitis.",
+      "Traditionally used to help soothe tired, irritated eyes.",
     options: [{ duration: "20 mins", price: 400 }],
     durationLabel: "20 mins",
     priceLabel: "₹400",
@@ -139,11 +139,11 @@ export const therapies: Therapy[] = [
     procedure:
       "A circular wall of black gram dough is built around the eyes to create a well, which is then filled with warm, liquefied medicated ghee while the patient gently blinks.",
     benefits:
-      "It relieves dry eye syndrome, reduces eye strain, and strengthens optic nerves to improve overall vision clarity.",
+      "Traditionally used as support for dry eyes and eye strain.",
     options: [{ duration: "30 mins", price: 600 }],
     durationLabel: "30 mins",
     priceLabel: "₹600",
-    image: img("akshi-tarpana"),
+    image: img("akshi"),
     imageAlt: "Akshi Tarpana — a dough well around the eyes filled with medicated ghee",
   },
   {
@@ -153,11 +153,11 @@ export const therapies: Therapy[] = [
     procedure:
       "Applying warm herbal oil drops into each nostril, and gently sniffing the oil upward while massaging your face and neck to ensure absorption.",
     benefits:
-      "Nasya clears the sinus passages, sharpens the senses, and relieves head and neck tension by delivering nourishing herbal oils directly through the nasal pathways.",
+      "Traditionally used to support clear nasal passages and to ease head and neck tension, using nourishing herbal oils.",
     options: [{ duration: "30 mins", price: 500 }],
     durationLabel: "30 mins",
     priceLabel: "₹500",
-    image: img("nasya"),
+    image: img("nasya-2"),
     imageAlt: "Nasya — warm herbal oil drops applied to the nostrils",
   },
   {
@@ -166,7 +166,7 @@ export const therapies: Therapy[] = [
     category: "body-therapies",
     procedure: "Traditional Ayurveda massage therapy with oils according to the body type.",
     benefits:
-      "Improves blood circulation, reduces fatigue, increases immunity, improves sensory functions, improves complexion, prevents early degeneration and relaxes mind.",
+      "Traditionally used to support circulation, ease fatigue and help the body and mind relax.",
     indications: ["Pains & aches", "Headache", "Muscular problems", "Back pain", "Sleep disturbance"],
     options: [{ duration: "60 mins", price: 1000 }],
     durationLabel: "60 mins",
@@ -179,7 +179,7 @@ export const therapies: Therapy[] = [
     name: "Pada Abhyangam",
     category: "body-therapies",
     procedure: "Traditional Indian foot massage with Ayurveda oils.",
-    benefits: "Provides the means to ease aches, tensions & swelling on legs & feet.",
+    benefits: "Traditionally used to help ease aches, tension and tiredness in the legs and feet.",
     indications: ["Plantar fasciitis", "Muscular pains", "Swelling on legs & feet", "Peripheral neuropathy"],
     options: [
       { duration: "20 mins", price: 400 },
@@ -196,7 +196,7 @@ export const therapies: Therapy[] = [
     category: "body-therapies",
     procedure:
       "Massage therapy with warm herbal bags to a local area or for whole body. The effect of Kizhi varies according to the ingredients of the herbs.",
-    benefits: "Good for relieving spasm and stiffness of muscles, strengthen muscles and relieves joint pain.",
+    benefits: "Traditionally used to help ease muscle spasm, stiffness and joint discomfort.",
     indications: [
       "Back pain", "Arthritis", "Spondylosis", "Frozen shoulder", "Plantar fasciitis", "Tennis elbow",
       "Neurological problems", "Muscular pains", "Fibromyalgia", "Paralysis", "Sciatica", "Parkinson's disease",
@@ -217,7 +217,7 @@ export const therapies: Therapy[] = [
     procedure:
       "Massage with a herbal powder preceded by an oil therapy. The therapy strokes are done upwards and against the hair follicles.",
     benefits:
-      "This therapy exfoliates like a scrub, breaks cellulite, depletes fat, strengthens the muscles, removes impurities, dead skin cells and stimulates circulation.",
+      "An exfoliating therapy, traditionally used to support circulation and as part of weight management care.",
     indications: ["Overweight and obesity", "Musculoskeletal pains & aches", "Motor neuron disease", "Muscular dystrophy"],
     options: [{ duration: "60 mins", price: 1200 }],
     durationLabel: "60 mins",
@@ -231,12 +231,12 @@ export const therapies: Therapy[] = [
     category: "body-therapies",
     procedure:
       "Fermented medicated liquid having sharp & hot potency is poured over the body as a gentle stream using tailed brass vessels, along with gentle massage.",
-    benefits: "Reduces pains and aches and reduces bloating and water retention.",
+    benefits: "Traditionally used to help ease aches and a feeling of heaviness or bloating.",
     indications: ["Obesity", "Pains & aches", "Arthritis", "Musculo-skeletal pains", "Neuro-muscular diseases"],
     options: [{ duration: "45 mins", price: 1000 }],
     durationLabel: "45 mins",
     priceLabel: "₹1000",
-    image: img("dhanyamla-dara"),
+    image: img("dhanyamla-dhara-2"),
     imageAlt: "Dhanyamla Dhara — medicated liquid poured over the back from brass vessels",
   },
   {
@@ -244,13 +244,13 @@ export const therapies: Therapy[] = [
     name: "Upanaha",
     category: "body-therapies",
     procedure:
-      "A warm, medicated herbal paste is applied thickly to the affected area, covered with medicinal leaves, and bandaged tightly overnight to induce sweating and deep tissue healing.",
+      "A warm, medicated herbal paste is applied thickly to the affected area, covered with medicinal leaves, and bandaged tightly overnight to induce sweating.",
     benefits:
-      "Reduces inflammation, relieves joint stiffness, alleviates deep muscular pain, and pacifies localized Vata disorders.",
+      "Traditionally used to help ease local stiffness and muscular discomfort, particularly in Vata-related complaints.",
     options: [{ duration: "20 mins", price: 400 }],
     durationLabel: "20 mins",
     priceLabel: "₹400",
-    image: img("upanaha"),
+    image: img("upanaha-2"),
     imageAlt: "Upanaha — a medicated herbal paste bandaged onto the affected area",
   },
   {
@@ -259,7 +259,7 @@ export const therapies: Therapy[] = [
     category: "localised-basti",
     procedure: "A dough dam is built on the lower back to hold warm medicated oil for a set period.",
     benefits:
-      "This relieves chronic pain, ease muscle stiffness, improve local blood circulation, and nourish the spinal tissues.",
+      "Traditionally used to support the management of lower back pain and muscle stiffness.",
     options: [{ duration: "30 mins", price: 500 }],
     durationLabel: "30 mins",
     priceLabel: "₹500",
@@ -273,11 +273,11 @@ export const therapies: Therapy[] = [
     procedure:
       "The procedure involves placing a leak-proof dough ring over the back of the neck to form a well, into which warm medicated oil is poured and retained for 15 to 30 minutes.",
     benefits:
-      "This relieves neck pain, stiffness, and muscle spasms while improving joint flexibility and local blood circulation.",
+      "Traditionally used to support the management of neck pain, stiffness and muscle tightness.",
     options: [{ duration: "30 mins", price: 500 }],
     durationLabel: "30 mins",
     priceLabel: "₹500",
-    image: img("greeva-basti"),
+    image: img("Greeva Basti"),
     imageAlt: "Greeva Basti — warm medicated oil held in a dough ring on the neck",
   },
   {
@@ -287,11 +287,11 @@ export const therapies: Therapy[] = [
     procedure:
       "A circular dough wall is sealed onto the knee, filled with warm herbal oil for 20 to 45 minutes, and followed by a gentle massage.",
     benefits:
-      "This relieves knee pain, reduces inflammation, improves joint flexibility, and nourishes surrounding tissues by pooling warm medicated oil inside a dough dam built around the knee joint.",
+      "Traditionally used to support the management of knee discomfort and stiffness, by holding warm medicated oil around the knee joint.",
     options: [{ duration: "30 mins", price: 600 }],
     durationLabel: "30 mins",
     priceLabel: "₹600",
-    image: img("janu-basti"),
+    image: img("janu basti"),
     imageAlt: "Janu Basti — warm herbal oil held in a dough dam around the knee",
   },
   {
@@ -301,11 +301,11 @@ export const therapies: Therapy[] = [
     procedure:
       "After a light oil massage and heat therapy, a small dose of warm medicated oil or ghee is gently introduced into the rectum using a lubricated enema nozzle while the patient lies on their left side.",
     benefits:
-      "This relieves chronic joint pain and stiffness, lubricates the colon, and strengthens bodily tissues without requiring strict dietary or lifestyle restrictions.",
+      "Traditionally used in Ayurveda as support for joint discomfort and stiffness and for bowel comfort. Suitability is decided by the doctor.",
     options: [{ duration: "15 mins", price: 500 }],
     durationLabel: "15 mins",
     priceLabel: "₹500",
-    image: img("matra-basti"),
+    image: img("matr basti"),
     imageAlt: "Matra Basti — medicated oil and ghee prepared for the therapy",
   },
   {
@@ -315,7 +315,7 @@ export const therapies: Therapy[] = [
     procedure:
       "A preparatory phase of consuming medicated ghee and undergoing massage, followed by the administration of an herbal purgative to induce controlled elimination.",
     benefits:
-      "Eliminates excess Pitta dosha from the body to purify the blood, detoxify the liver, and clear up chronic skin disorders.",
+      "A classical Ayurvedic purification procedure, traditionally used in Pitta-related complaints, including some skin concerns. Done only under medical guidance.",
     options: [
       { duration: "5 days", price: 2500 },
       { duration: "8 days", price: 3500 },
@@ -348,11 +348,11 @@ export const therapies: Therapy[] = [
     category: "other-therapies",
     procedure:
       "The procedure involves briefly inserting a flame into a glass cup to create a vacuum, then quickly placing the cup onto the skin to draw the tissue upward.",
-    benefits: "Traditionally used to ease muscle tightness, improves blood circulation, stiffness, and localized discomfort.",
+    benefits: "Traditionally used to help ease muscle tightness, stiffness and local discomfort.",
     options: [{ duration: "15 mins", price: 300 }],
     durationLabel: "15 mins",
     priceLabel: "₹300",
-    image: img("fire-cupping"),
+    image: img("Fire Cupping"),
     imageAlt: "Fire Cupping — glass cups placed on the back",
   },
   {
@@ -361,7 +361,7 @@ export const therapies: Therapy[] = [
     category: "other-therapies",
     procedure:
       "Applying heated cups to create suction on specific skin points, making small superficial incisions, and re-applying the cups to gently extract a small amount of blood.",
-    benefits: "Helps detoxify the body, boost blood circulation, and alleviate pain by drawing out stagnant fluids.",
+    benefits: "Traditionally used to support circulation and the management of pain and muscle discomfort.",
     options: [{ duration: "30 mins", price: 1200 }],
     durationLabel: "30 mins",
     priceLabel: "₹1200",
@@ -375,7 +375,7 @@ export const therapies: Therapy[] = [
     procedure:
       "Inserting sterile, hair-thin needles through the skin at precise locations to stimulate bodily nerves and tissues, typically causing minimal discomfort.",
     benefits:
-      "Benefits your health by stimulating specific anatomical points to relieve chronic pain, reduce stress, and improve overall systemic balance.",
+      "Used as supportive care in the management of pain and stress.",
     options: [{ duration: "20 mins", price: 200 }],
     durationLabel: "20 mins",
     priceLabel: "₹200",
@@ -391,7 +391,7 @@ export const therapies: Therapy[] = [
     includes: "Full Body Massage + Full Body Hijama",
     procedure:
       "Begins with a relaxing full-body massage to loosen tight muscles and calm the nervous system, followed by Hijama (wet cupping) at selected points across the body.",
-    benefits: "Support deep relaxation, improved circulation, muscle relief, and overall wellness.",
+    benefits: "Intended to support relaxation, muscle comfort and general well-being.",
     options: [{ duration: "75 mins", price: 2000 }],
     durationLabel: "75 mins",
     priceLabel: "₹2000",
@@ -405,7 +405,7 @@ export const therapies: Therapy[] = [
     includes: "Full Body Abhyangam + Shirodhara + Steam Bath",
     procedure:
       "This ritual combines a warm oil full-body massage, gentle pouring of oil on the forehead (Shirodhara), and a soothing steam bath.",
-    benefits: "Reduces stress, calms the mind, supports better sleep, and leaves the body deeply relaxed.",
+    benefits: "Intended to help you unwind, supporting relaxation and restful sleep.",
     options: [{ duration: "90 mins", price: 1700 }],
     durationLabel: "90 mins",
     priceLabel: "₹1700",
@@ -418,11 +418,11 @@ export const therapies: Therapy[] = [
     category: "combinations",
     includes: "Shiro Abhyangam + Padabhyangam",
     procedure: "This quick combo pairs a soothing head-and-scalp massage with a relaxing foot massage.",
-    benefits: "Reduces stress, eases mental fatigue, supports better sleep, and refreshes the body in a short time.",
+    benefits: "A short session intended to help ease tiredness and support relaxation.",
     options: [{ duration: "40 mins", price: 700 }],
     durationLabel: "40 mins",
     priceLabel: "₹700",
-    image: img("quick-relax"),
+    image: img("quick relax"),
     imageAlt: "Quick Relax — head and scalp therapy",
   },
   {

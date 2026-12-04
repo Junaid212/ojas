@@ -42,7 +42,7 @@ export function Footer() {
               </div>
             </div>
             <nav aria-label="Footer">
-              <h2 className="font-display text-xl text-ivory">Explore</h2>
+              <p className="font-display text-xl text-ivory">Explore</p>
               <span aria-hidden className="mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
               <ul className="mt-3">
                 {navLinks.map((l) => (
@@ -56,7 +56,7 @@ export function Footer() {
               </ul>
             </nav>
             <address className="not-italic sm:col-span-2">
-              <h2 className="font-display text-xl text-ivory">Visit &amp; Contact</h2>
+              <p className="font-display text-xl text-ivory">Visit &amp; Contact</p>
               <span aria-hidden className="mt-1.5 block h-0.5 w-8 rounded-full bg-gold" />
               <div className="mt-4 flex items-start gap-3">
                 <span className="grid size-9 shrink-0 place-items-center  text-ivory"><MapPin className="size-5" aria-hidden /></span>
@@ -96,7 +96,7 @@ export function Footer() {
 
           {/* explore */}
           <nav aria-label="Footer" className="absolute" style={{ left: "29.4cqw", top: "4.3cqw" }}>
-            <h2 className="font-display text-ivory" style={{ fontSize: "1.75cqw", lineHeight: "2.2cqw" }}>Explore</h2>
+            <p className="font-display text-ivory" style={{ fontSize: "1.75cqw", lineHeight: "2.2cqw" }}>Explore</p>
             <span aria-hidden className="mt-[0.6cqw] block rounded-full bg-gold" style={{ width: "2.8cqw", height: "2px" }} />
             <ul style={{ marginTop: "1.3cqw" }}>
               {navLinks.map((l) => (
@@ -112,7 +112,7 @@ export function Footer() {
 
           {/* visit & contact */}
           <address className="absolute not-italic" style={{ left: "44.2cqw", top: "4.3cqw", width: "22cqw" }}>
-            <h2 className="font-display whitespace-nowrap text-ivory" style={{ fontSize: "1.75cqw", lineHeight: "2.2cqw" }}>Visit &amp; Contact</h2>
+            <p className="font-display whitespace-nowrap text-ivory" style={{ fontSize: "1.75cqw", lineHeight: "2.2cqw" }}>Visit &amp; Contact</p>
             <span aria-hidden className="mt-[0.6cqw] block rounded-full bg-gold" style={{ width: "2.8cqw", height: "2px" }} />
             <div className="flex items-start" style={{ marginTop: "1.5cqw", gap: "1.1cqw" }}>
               <span className="grid shrink-0 place-items-center  text-ivory" style={{ width: "2.8cqw", height: "2.8cqw" }}>

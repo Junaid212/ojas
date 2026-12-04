@@ -34,7 +34,7 @@ export function ContactCTA() {
       <section aria-labelledby="cta-title-lg" className="relative hidden aspect-[864/123] [container-type:inline-size] lg:block">
         <div aria-hidden className={`absolute inset-0 rounded-[3.2cqw] ${glass}`} />
         <p className="absolute text-gold/80" style={{ left: "6.9cqw", top: "1.7cqw", fontSize: "1.5cqw", lineHeight: "1.8cqw" }}>Book a consultation</p>
-        <h2 id="cta-title-lg" className="font-display absolute whitespace-nowrap text-ivory" style={{ left: "6.9cqw", top: "3.9cqw", fontSize: "3cqw", lineHeight: "3.6cqw" }}>{title}</h2>
+        <p role="heading" aria-level={2} id="cta-title-lg" className="font-display absolute whitespace-nowrap text-ivory" style={{ left: "6.9cqw", top: "3.9cqw", fontSize: "3cqw", lineHeight: "3.6cqw" }}>{title}</p>
         <p className="absolute font-light text-ivory/90" style={{ left: "6.9cqw", top: "8.2cqw", width: "41cqw", fontSize: "1.0cqw", lineHeight: "1.74cqw" }}>{text}</p>
         <a
           href="/contact"

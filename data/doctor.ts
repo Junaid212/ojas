@@ -1,5 +1,7 @@
 /** Doctor profile shown on the home page. Replace with real details; set `photo` to e.g. "/images/doctor.jpg" once the image is added to /public/images. */
 export const doctor = {
+  /** TODO: add the real name, qualification, experience and photo, then set this to true. Until then the section is hidden on the live site. */
+  verified: false,
   eyebrow: "Meet our physician",
   name: "Doctor Name",
   degree: "BAMS, MD (Ayurveda)",

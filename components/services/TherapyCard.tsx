@@ -51,7 +51,7 @@ export function TherapyCard({ therapy, index = 0, compact = false, minimal = fal
               href={`/services/${therapy.slug}`}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-ivory transition-colors hover:bg-botanical"
             >
-              Details
+              <span>Details<span className="sr-only"> about {therapy.name}</span></span>
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -74,7 +74,7 @@ export function TherapyCard({ therapy, index = 0, compact = false, minimal = fal
           </div>
           {!compact && therapy.indications && (
             <div>
-              <dt className="eyebrow mb-1.5 text-[0.64rem] text-gold">Traditionally indicated in</dt>
+              <dt className="eyebrow mb-1.5 text-[0.64rem] text-gold">Traditionally used as supportive care in</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {therapy.indications.map((i) => (
                   <span key={i} className="rounded-full bg-forest/[0.07] px-2.5 py-1 text-xs font-medium text-forest">{i}</span>
@@ -107,11 +107,11 @@ export function TherapyCard({ therapy, index = 0, compact = false, minimal = fal
               href={`/contact?therapy=${therapy.slug}`}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-ivory transition-colors hover:bg-botanical"
             >
-              Enquire
+              <span>Enquire<span className="sr-only"> about {therapy.name}</span></span>
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
             <Link href={`/services/${therapy.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-forest underline-offset-4 hover:underline">
-              Full details
+              <span>Full details<span className="sr-only"> of {therapy.name}</span></span>
             </Link>
           </div>
         </div>

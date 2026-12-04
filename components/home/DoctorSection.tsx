@@ -4,6 +4,8 @@ import { Container } from "@/components/ui/Section";
 import { Reveal } from "@/components/animations/Reveal";
 
 export function DoctorSection() {
+  // placeholder details show while developing, but are never published
+  if (!doctor.verified && process.env.NODE_ENV === "production") return null;
   return (
     <section aria-labelledby="our-doctor" className="relative isolate overflow-hidden bg-forest-grad py-14 text-ivory sm:py-16 lg:flex lg:min-h-[550px] lg:items-center">
       {/* botanical backdrop */}

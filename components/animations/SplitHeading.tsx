@@ -15,7 +15,7 @@ export function SplitHeading({
   immediate = false,
 }: {
   text: string;
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "span";
   className?: string;
   id?: string;
   immediate?: boolean; // animate on mount rather than on scroll
